@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Davie的会议：交易复盘、风险控制、关键价位与社区运营的分主题知识提炼。">
+  <title>Davie的会议｜分主题知识提炼</title>
+  <style>
+    :root {
+      --ink: #172235;
+      --muted: #667085;
+      --line: #e6eaf0;
+      --paper: #fbfcfe;
+      --card: #ffffff;
+      --blue: #315fce;
+      --blue-soft: #edf3ff;
+      --amber: #b36b1c;
+      --amber-soft: #fff6e7;
+      --green: #21745a;
+      --green-soft: #eaf8f1;
+      --shadow: 0 18px 50px rgba(27, 44, 78, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.8 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    .hero { padding: 68px 0 34px; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
+    h1, h2, h3 { line-height: 1.25; letter-spacing: -.02em; }
+    h1 { max-width: 820px; margin: 12px 0 18px; font-size: clamp(2.2rem, 6vw, 4.6rem); }
+    .dek { max-width: 780px; margin: 0; color: #455268; font-size: clamp(1.05rem, 2vw, 1.28rem); }
+    .meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .chip { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font-size: .86rem; }
+    .notice { margin: 28px 0 44px; padding: 18px 20px; border: 1px solid #f0d7a9; border-radius: 18px; background: var(--amber-soft); color: #6f4b1d; }
+    .notice strong { color: #8a5411; }
+    .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 38px; align-items: start; }
+    .toc { position: sticky; top: 22px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.8); }
+    .toc h2 { margin: 0 0 12px; font-size: .95rem; }
+    .toc ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: .9rem; }
+    .toc li { margin: 7px 0; }
+    .content { min-width: 0; }
+    .theme { margin-bottom: 30px; padding: 28px 30px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+    .theme h2 { margin: 0 0 16px; font-size: clamp(1.45rem, 3vw, 2rem); }
+    .theme h2 span { display: block; margin-bottom: 8px; color: var(--blue); font-size: .76rem; letter-spacing: .12em; }
+    .theme p { margin: 12px 0; }
+    .theme ul { margin: 16px 0 0; padding-left: 22px; }
+    .theme li { margin: 9px 0; }
+    .accent-blue { border-top: 5px solid var(--blue); }
+    .accent-green { border-top: 5px solid var(--green); }
+    .accent-amber { border-top: 5px solid var(--amber); }
+    .quote { margin: 22px 0 6px; padding: 18px 20px; border-left: 4px solid var(--blue); border-radius: 0 14px 14px 0; background: var(--blue-soft); color: #284a92; }
+    .quote p { margin: 0; font-size: 1.08rem; font-weight: 650; }
+    .quote small { display: block; margin-top: 7px; color: #5b6f9e; font-weight: 400; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .mini { padding: 16px 17px; border-radius: 16px; background: #f7f9fc; }
+    .mini strong { display: block; margin-bottom: 4px; }
+    .mini p { margin: 0; color: #516074; font-size: .94rem; }
+    .boundary { border-color: #c8e4d7; background: var(--green-soft); box-shadow: none; }
+    .boundary h2 { color: var(--green); }
+    .footer { padding: 18px 0 62px; color: var(--muted); font-size: .83rem; }
+    code { overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 22px, 680px); }
+      .hero { padding-top: 42px; }
+      .layout { display: block; }
+      .toc { position: static; margin-bottom: 22px; }
+      .theme { padding: 22px 19px; border-radius: 18px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <div class="eyebrow">DEBOX VOICE ROOM · KNOWLEDGE DIGEST</div>
+    <h1>Davie的会议</h1>
+    <p class="dek">一场围绕加仓、减仓、止损和市场关键位的交易讨论，也谈到社区边界、内容透明度，以及如何把实时判断还原成可复盘的动作链。</p>
+    <div class="meta" aria-label="会议元数据">
+      <span class="chip">2026-11-12</span>
+      <span class="chip">房间 ID：eg6fcina</span>
+      <span class="chip">时长：46 分 59 秒</span>
+      <span class="chip">来源：DeBox 语音房</span>
+    </div>
+    <div class="notice"><strong>阅读边界：</strong>本文是对当晚语音房的整理，不是投资建议。具体价位、政治判断、稳定币数据和收益叙述都属于当时的现场口述，未在本页外部核验；其中部分数字存在 ASR 省略或资产指代不清，不能脱离日期、图表和个人风险承受能力直接照抄。</div>
+  </header>
+
+  <main class="wrap layout">
+    <nav class="toc" aria-label="主题目录">
+      <h2>主题目录</h2>
+      <ol>
+        <li><a href="#review">一笔空单怎样被拆成动作链</a></li>
+        <li><a href="#structure">大趋势、反弹与多级别入场</a></li>
+        <li><a href="#levels">关键价位和资金数据的用法</a></li>
+        <li><a href="#risk">风险预算先于“能赚多少”</a></li>
+        <li><a href="#community">社区运营与内容交付</a></li>
+        <li><a href="#boundary">整理后的复盘边界</a></li>
+      </ol>
+    </nav>
+
+    <article class="content">
+      <section class="theme accent-blue" id="review">
+        <h2><span>01 / 交易复盘</span>一笔空单怎样被拆成动作链</h2>
+        <p>发言者先复盘了前一晚的多单和早上的空单：现场提到止损约在 2092、目标先看 2020；到达目标后没有一次性清仓，而是先减仓，随后在消息冲击和价格跌破后继续加仓，再在约 1990 一带平掉新增仓位。这个案例的重点不在“猜中方向”，而在于每一步都伴随新的退出条件。</p>
+        <p>他的操作叙述可以还原成一条连续链：先判断大方向，再用小级别寻找进场；价格到目标先把收益装进口袋；趋势仍在、反弹又弱时才考虑重新加仓；加仓之后重新设止损，价格继续有利时再把止损向保本或盈利方向移动。这样做的前提是仓位和风险可承受，而不是把“加仓”理解成无限摊平。</p>
+        <ul>
+          <li>现场给出的常用止损尺度是约 1%，有时控制在 2% 以内；以太坊约 2000 附近的例子里，进场位置较好时可能只需要 10 个点，位置差时可能需要约 40 个点。</li>
+          <li>“减仓”承担两个功能：降低回撤，也让后续判断不再被首仓的成本束缚；减仓后止损可以先移到保本，再随行情继续下移。</li>
+          <li>如果一次交易的止盈只有 20 个点，却要承受 50 个点止损，偶尔盈利也不能证明方法有效；需要先把风险收益关系设计好。</li>
+        </ul>
+        <div class="quote"><p>“第一入袋为安，第二降低风险。”</p><small>现场表达的提炼：把兑现收益和降低暴露放在同一个动作里。</small></div>
+      </section>
+
+      <section class="theme accent-blue" id="structure">
+        <h2><span>02 / 结构判断</span>大趋势、反弹与多级别入场</h2>
+        <p>会议反复区分了“反弹”和“反转”。发言者认为，中期选举等宏观事件后的反弹并不自动意味着趋势扭转；在大趋势仍偏空时，反弹可以存在做多机会，但主旋律和主要计划仍要以做空为主。这个判断并不是鼓励追空，而是要求等待更舒服的价格、明确的止损和确认信号。</p>
+        <p>多级别的分工也比较清楚：大级别用来确定方向和目标，小级别用来寻找入场与更近的止损。现场举例称，一小时级别的单子可以参考四小时级别的支撑压力作为止损依据，同时结合趋势线、清算地图、成交量和消息反应。所谓“盘感”在这里被解释为基础知识、反复实战和复盘积累出来的识别能力，而不是凭感觉下注。</p>
+        <div class="grid">
+          <div class="mini"><strong>先看方向</strong><p>没有明显利好或强势反转前，先把市场当作偏空环境处理。</p></div>
+          <div class="mini"><strong>再找结构</strong><p>靠近日线关键位时，看实体突破、影线拒绝、回踩和收线，而不是只看一根阳线。</p></div>
+          <div class="mini"><strong>最后进场</strong><p>用小级别找位置，止损尽量贴近可被证伪的结构，目标则参考更大级别。</p></div>
+          <div class="mini"><strong>随证据修正</strong><p>反弹弱就重新寻找空点；突破并站稳后才重新评估空头假设。</p></div>
+        </div>
+      </section>
+
+      <section class="theme accent-amber" id="levels">
+        <h2><span>03 / 关键位与数据</span>价位不是答案，确认过程才是</h2>
+        <p>于富的分享把讨论推进到关键位置和资金数据。他提到 748—750 一带是大级别压力，若收盘站上，不能继续机械看空；又提到 731—735、722、720—748、727 等位置，以及下方可能存在的 FVG。由于转写缺少图表、部分数字可能省略了单位或前缀，这些价位只能作为会议当时的观察记录，不能当成今天仍有效的行情信息。</p>
+        <p>关于以太坊，现场提到 2300 附近的头肩顶判断、2450 冲高后回落、1960—1800 的日线中枢，以及 1980—2000 和 1987 附近的短线观察区。表达上同时强调：即便某个区域可能反弹，也不等于适合重仓抄底；逆势单必须更快止盈止损，不能死扛。</p>
+        <ul>
+          <li>现场口述的“交易所稳定币约 2600 亿、单周净流出 4.8B”是数据判断，不是已核实的统计结论；要回到数据源、统计口径和时间窗口核验。</li>
+          <li>没有成交和确认结构时，不因为“历史上这里反弹过”就提前下注；需要等待收线、站稳或明确的拒绝信号。</li>
+          <li>宏观新闻只提供可能的传导路径，政治人物、ETF、稳定币、科技股和加密资产之间的因果链不能靠一句直播判断完成验证。</li>
+        </ul>
+        <div class="quote"><p>“先确定大方向，再从日线关键支撑压力里看小级别波动。”</p><small>这句话适合做复盘框架，不适合直接变成固定喊单规则。</small></div>
+      </section>
+
+      <section class="theme accent-green" id="risk">
+        <h2><span>04 / 风险与生活</span>风险预算先于“能赚多少”</h2>
+        <p>发言者把交易纪律放在盈利叙事之前：做单前先找止损，止损位置清楚后再反推仓位；行情有利时减仓和移动止损，让账户风险下降，而不是因为浮盈增加就继续扩大暴露。对于没有时间盯盘的人，止损和止盈更要结合实际可执行性，不能只在图表上看起来漂亮。</p>
+        <p>会议中也出现“小资金、中仓位、赚了提走、亏了再充”的个人习惯，以及一次约 1000 本金做到约 6 倍的叙述。发言者同时明确说不建议别人照学，因为自己亏损时也可能很快、连续一段时间亏得很惨。整理时必须把这类内容放在风险案例里，而不是当作成功样本。</p>
+        <ul>
+          <li>“先问最多亏多少”比“这次能赚多少”更适合作为入场前问题。</li>
+          <li>赚了不飘、亏了不崩；睡觉、吃饭、健身和正常生活不应被单笔盈亏接管。</li>
+          <li>高杠杆、逆势补仓、追空和死扛都需要明确最大损失、停止条件和复盘记录；没有这些边界，所谓盘感很容易变成事后解释。</li>
+        </ul>
+      </section>
+
+      <section class="theme accent-blue" id="community">
+        <h2><span>05 / 社区与交付</span>公开记录、成员边界和下一次内容形态</h2>
+        <p>后半段从行情转向社区治理。Davie强调不会因为一单判断错就删除推文或撤回群消息，也会处理长期在群内晒图、引流或影响社区秩序的人；同时提到自己花了较长时间回复私信、调整账户点位和处理群内事务。这里有一个可复用的运营原则：公开记录建立可信度，边界管理保护社区，二者不能互相替代。</p>
+        <p>社区被描述为免费交流和“抱团取暖”的场所，但发言者也提醒成员不必盲目跟单。返佣、点位、账户比例、红包、抽奖和群内福利都属于具体平台与运营条件，不能因为“免费”或“关系好”就自动推导出安全、盈利或适合所有人的结论。</p>
+        <p>下一步内容形态是通过 DeBox 会议投屏，让于富展示图表和更完整的讲解；关于 APP 收不到消息弹窗，现场建议从手机设置、APP 设置或官方客服渠道排查。这个安排的价值在于把口头喊单转成可以看到图表、复盘假设和确认条件的教学内容。</p>
+      </section>
+
+      <section class="theme boundary" id="boundary">
+        <h2>整理后的复盘边界</h2>
+        <ul>
+          <li><strong>可复用：</strong>方向—级别—仓位—止损—减仓—移动保护的动作链；把事实、判断、计划和实际执行分开记录。</li>
+          <li><strong>需核验：</strong>所有价位、稳定币流量、ETF 流向、政治影响和平台规则；本页没有把现场说法升级成事实。</li>
+          <li><strong>不可照抄：</strong>具体点位、杠杆、个人收益倍数、小资金中仓习惯，以及任何暗示“跟着做就能赚钱”的表达。</li>
+          <li><strong>适用条件：</strong>只有在能承受最大损失、能执行止损、能记录复盘并理解所交易资产的前提下，方法讨论才有实际意义。</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer wrap">
+    原始来源文件：<code>2026-11-12-Davie的会议-eg6fcina.txt</code><br>
+    源文件 SHA-256：<code>6A4E0260B4C329DAA7C76A93B9A44E338A2A746E380976F48C6502E490C642B6</code>
+  </footer>
+</body>
+</html>
