@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>长尾期的转型判断</title>
+  <meta name="description" content="一位经营者在成本和经营约束加重时考虑转型。先判断旧业务还有多少现金贡献，再找支持新方向的具体证据。">
+  <!-- 风格来源：99_系统/design-md/claude/DESIGN.md；纯静态、自包含。 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #faf9f5;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --body-strong: #252523;
+      --muted: #6c6a64;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --surface-soft: #f5f0e8;
+      --surface-card: #efe9de;
+      --hairline: #e6dfd8;
+      --surface-dark: #181715;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --display: "Copernicus", "Tiempos Headline", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      --sans: "StyreneB", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font: 17px/1.85 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; }
+    header { padding: 96px 0 48px; border-bottom: 1px solid var(--hairline); }
+    header small { display: block; color: var(--muted); font-size: 13px; }
+    h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 400; }
+    h1 { margin: 24px 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.16; letter-spacing: -0.025em; }
+    header p { margin: 0; font-size: 19px; line-height: 1.8; color: var(--muted); }
+    main { padding-bottom: 64px; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 24px; }
+    h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.3; letter-spacing: -0.015em; }
+    h3 { margin: 32px 0 12px; color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1.5; }
+    p { margin: 0 0 20px; }
+    section > :last-child { margin-bottom: 0; }
+    strong { color: var(--body-strong); font-weight: 600; }
+    .lead { font-size: 19px; color: var(--body-strong); }
+    a { color: var(--primary-active); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--primary-active); outline-offset: 4px; border-radius: 4px; }
+    ul, ol { margin: 20px 0; padding-left: 26px; }
+    li { margin: 10px 0; padding-left: 2px; }
+    li::marker { color: var(--primary); }
+    .toc { margin: 32px 0 0; padding: 24px 32px; background: var(--surface-card); border: 0; border-radius: 12px; }
+    .toc h2, .toc h3 { margin: 0 0 12px; font: 500 16px/1.5 var(--sans); letter-spacing: 0; }
+    .toc ul, .toc ol { margin: 0; }
+    .toc a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration-color: var(--hairline); }
+    blockquote { margin: 32px 0; padding: 24px 28px; border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; background: var(--surface-soft); color: var(--body-strong); }
+    blockquote p:last-child { margin-bottom: 0; }
+    .card, .callout { margin: 24px 0; padding: 32px; background: var(--surface-card); border-radius: 12px; }
+    code { font: 0.88em/1.6 var(--mono); }
+    :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--surface-card); }
+    pre { max-width: 100%; margin: 28px 0; padding: 24px; overflow-x: auto; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark); overflow-wrap: normal; }
+    pre code { font-size: 14px; }
+    table { display: block; width: 100%; max-width: 100%; margin: 28px 0; border-collapse: collapse; overflow-x: auto; font-size: 15px; }
+    th, td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+    th { background: var(--surface-card); color: var(--ink); font-weight: 500; }
+    img, svg, video { max-width: 100%; height: auto; }
+    .source { color: var(--muted); font-size: 13px; }
+    footer { margin-bottom: 32px; padding: 24px 32px; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark-soft); font-size: 13px; line-height: 1.8; }
+    footer a, footer strong, footer .source { color: var(--on-dark); }
+    @media (max-width: 767px) {
+      .page { padding: 0 22px; }
+      header { padding: 48px 0 32px; }
+      h1 { font-size: 36px; line-height: 1.25; }
+      h2 { font-size: 28px; }
+      header p, .lead { font-size: 18px; }
+      section { padding: 36px 0; }
+      .toc, .card, .callout, footer { padding: 24px; }
+      blockquote { padding: 20px; }
+      main { padding-bottom: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <small>聚会 · 学习整理 / 2026-12-02</small>
+      <h1>长尾期的转型判断</h1>
+      <p>一位经营者在成本和经营约束加重时考虑转型。先判断旧业务还有多少现金贡献，再找支持新方向的具体证据。</p>
+    </header>
+    <main><nav class="toc" aria-label="目录"><h2>目录</h2><ol><li><a href="#cycle">先看旧业务现在还剩什么</a></li><li><a href="#evidence">有了具体机会，再决定投多少</a></li><li><a href="#related">已有案例</a></li></ol></nav><section id="cycle"><h2>先看旧业务现在还剩什么</h2>
+<p>一位经营者觉得行业已过增长高峰。按他的描述，成本和经营约束都在加重，旧业务一时放不下，手里也没有具体的新方向。他问的是现在该怎么选，现场没有给出一个可以立刻切入的行业。</p>
+<p>讲者用<strong>爆发、竞争、长尾</strong>三段理解变化。以早期短视频、微商和电商为例，新渠道带来的增量可能在一段时间内格外明显。进入长尾后，若旧业务还能留下利润，维持现有收入、控制投入和恢复精力也有价值。讲者提到的「前两年」和「十年以上」是对机会窗口的现场判断，个案没有提供行业统计来建立通用的年限阈值。</p>
+<ul><li>看实际回款和剩余利润，也看维持交付所需的工时。</li><li>把连续几期的变化与一次获客变贵或回款变慢区别开。</li><li>旧业务进入持续失血时，单独评估缩量、止损和退出成本。</li></ul></section>
+<section id="evidence"><h2>有了具体机会，再决定投多少</h2>
+<p>连麦者能描述旧业务的压力，尚未提出具体客户、渠道或新业务案例。讲者倾向先维持能够兑现的旧业务，等出现看得见的机会再投入。如果已经观察到明确需求，可以先看有谁已经付费、哪些条件能复现，再用小投入验证自己能否获客和交付。</p>
+<p>讲者还提出「脱钩资产」，在这段对话里表达的是降低公司经营与个人财务保障对同一收入来源的依赖。整理成经营问题，就是先弄清可用于维持履约、应对波动和探索新方向的资源各有多少。现场没有给出任何资产或资金安排方案。</p>
+<ul><li>把维持基本盘所需的承诺与试错投入单独列出来。</li><li>给小试约定可承受的损失和复查时间，等回款、履约结果出现再增投。</li><li>在比较新旧方向时，用相同的观察周期核对现金与精力。</li></ul></section>
+<section id="related"><h2>已有案例</h2>
+<p>同一份转写中的维修培训、机器人岗位、财税获客和末尾选赛道开场，与 10 月 9 日档案中的发言对应。培训场地需要招生与交付数据来验证，岗位选择受当前收入和转岗空间约束，财税获客要积累持续执行和转化样本。<a href="2026-10-09-参哥（直播号）_三分钟教你流量+变现-obcniqb6.html">查看 10 月 9 日摘要</a>。</p></section></main>
+    <footer>来源为 12 月 2 日收录的直播转写。此页提炼其中已收束的转型问答，收录日期以材料标签为准。 · 本页为来源观点的整理，未核实数据保留不确定性。</footer>
+  </div>
+</body>
+</html>
