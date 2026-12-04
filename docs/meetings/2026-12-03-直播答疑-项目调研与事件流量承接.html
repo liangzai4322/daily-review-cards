@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目调研与事件流量承接</title>
+  <meta name="description" content="从传统服务、内容电商和同城经营的连麦案例出发，拆解如何比较业务、核实对标，以及在热度消退前接住需求。">
+  <!-- 风格来源：99_系统/design-md/claude/DESIGN.md；纯静态、自包含。 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #faf9f5;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --body-strong: #252523;
+      --muted: #6c6a64;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --surface-soft: #f5f0e8;
+      --surface-card: #efe9de;
+      --hairline: #e6dfd8;
+      --surface-dark: #181715;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --display: "Copernicus", "Tiempos Headline", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      --sans: "StyreneB", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font: 17px/1.85 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; }
+    header { padding: 96px 0 48px; border-bottom: 1px solid var(--hairline); }
+    header small { display: block; color: var(--muted); font-size: 13px; }
+    h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 400; }
+    h1 { margin: 24px 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.16; letter-spacing: -0.025em; }
+    header p { margin: 0; font-size: 19px; line-height: 1.8; color: var(--muted); }
+    main { padding-bottom: 64px; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 24px; }
+    h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.3; letter-spacing: -0.015em; }
+    h3 { margin: 32px 0 12px; color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1.5; }
+    p { margin: 0 0 20px; }
+    section > :last-child { margin-bottom: 0; }
+    strong { color: var(--body-strong); font-weight: 600; }
+    .lead { font-size: 19px; color: var(--body-strong); }
+    a { color: var(--primary-active); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--primary-active); outline-offset: 4px; border-radius: 4px; }
+    ul, ol { margin: 20px 0; padding-left: 26px; }
+    li { margin: 10px 0; padding-left: 2px; }
+    li::marker { color: var(--primary); }
+    .toc { margin: 32px 0 0; padding: 24px 32px; background: var(--surface-card); border: 0; border-radius: 12px; }
+    .toc h2, .toc h3 { margin: 0 0 12px; font: 500 16px/1.5 var(--sans); letter-spacing: 0; }
+    .toc ul, .toc ol { margin: 0; }
+    .toc a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration-color: var(--hairline); }
+    blockquote { margin: 32px 0; padding: 24px 28px; border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; background: var(--surface-soft); color: var(--body-strong); }
+    blockquote p:last-child { margin-bottom: 0; }
+    .card, .callout { margin: 24px 0; padding: 32px; background: var(--surface-card); border-radius: 12px; }
+    code { font: 0.88em/1.6 var(--mono); }
+    :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--surface-card); }
+    pre { max-width: 100%; margin: 28px 0; padding: 24px; overflow-x: auto; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark); overflow-wrap: normal; }
+    pre code { font-size: 14px; }
+    table { display: block; width: 100%; max-width: 100%; margin: 28px 0; border-collapse: collapse; overflow-x: auto; font-size: 15px; }
+    th, td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+    th { background: var(--surface-card); color: var(--ink); font-weight: 500; }
+    img, svg, video { max-width: 100%; height: auto; }
+    .source { color: var(--muted); font-size: 13px; }
+    footer { margin-bottom: 32px; padding: 24px 32px; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark-soft); font-size: 13px; line-height: 1.8; }
+    footer a, footer strong, footer .source { color: var(--on-dark); }
+    @media (max-width: 767px) {
+      .page { padding: 0 22px; }
+      header { padding: 48px 0 32px; }
+      h1 { font-size: 36px; line-height: 1.25; }
+      h2 { font-size: 28px; }
+      header p, .lead { font-size: 18px; }
+      section { padding: 36px 0; }
+      .toc, .card, .callout, footer { padding: 24px; }
+      blockquote { padding: 20px; }
+      main { padding-bottom: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <small>聚会 · 学习整理 / 2026-12-03</small>
+      <h1>项目调研与事件流量承接</h1>
+      <p>从传统服务、内容电商和同城经营的连麦案例出发，拆解如何比较业务、核实对标，以及在热度消退前接住需求。</p>
+    </header>
+    <main><nav class="toc" aria-label="目录"><h2>目录</h2><ol><li><a href="#unit-economics">先把业务难题写成一笔账</a></li><li><a href="#research">对标从一笔真实交易开始</a></li><li><a href="#switch">旧业务维持现金，新方向单独验证</a></li><li><a href="#viral-traffic">热点来时，产品和后续内容都要接得上</a></li><li><a href="#starting-point">先积累本金和一项能交付的技能</a></li><li><a href="#trust">合作信用由小事和履约积累</a></li></ol></nav>
+<section id="unit-economics"><h2>先把业务难题写成一笔账</h2>
+<p class="lead">一位经营者担心合作方带来的客户一多，后端交付就超出能力。开头承接的是这轮问答的后半段。讲者把选择收拢到两件事：增量业务能留下多少利润，团队能不能稳妥地交付。无法承担波动时，可以先维持自营。</p>
+<p>另一位经营者把前期客户减少描述成资源耗尽。讲者追问实际成交和经营指标。从这里可以抽出一个判断顺序：先看客户是否还需要买、获客从哪里来、每单赚多少，再判断是自然购买周期、渠道失灵，还是交付消耗过大。用笼统的行业术语很难区分这些情况。</p>
+<p>二手房从业者手里同时有传统业务和做起来的自然流账号，时间只能集中投向一边。直播给出的排序依据是哪个更赚钱。两边仍要用同一窗口比较：线上看有效咨询、成交归因与维护工时，传统业务看同阶段回款、成本和投入的本人时间。一位本地大件服务经营者也遇到类似问题，过去高客单和分润成立，现在成交量变了，旧账需要重新核。</p>
+<ul><li><strong>把主语换成可回答的问题。</strong>带着一类客户、一段销售链路和一个决策来问，才有机会在短时间里定位瓶颈。</li><li>合作前估算增量单数、交付工时和售后波动，再看毛利能覆盖多少新增成本。</li><li>讨论续购时记录上次购买时间、复购间隔和新客来源，再判断原客户群的变化。</li><li>直播咨询本身是一种按时间交付的服务。付费换来一段咨询时间，复杂业务能否得到诊断仍取决于资料和问题范围。</li></ul>
+</section>
+<section id="research"><h2>对标从一笔真实交易开始</h2>
+<p>有人多年往返东南亚，熟悉当地消费和活动，希望把熟悉的场景变成一门生意。讲者一直追问：哪类经营者在当地用什么方式收钱？只知道有哪些散客和引流内容，仍缺付费人、服务链条和到手利润。当地有人做，足以提供调研入口，盈利还要拿交易样本和成本证据核。</p>
+<p>有前财务服务从业者问，应不应该去一个新地区找机会。讲者用平台和地区作类比：平台上同时有赚钱和亏钱的人，一座城市也容纳许多完全不同的生意。把范围缩到一个产品、一个客户群和能接触到的经营样本，才知道现有资金、技能、供应和人力能不能切入。</p>
+<p>主播把识别真正在赚钱的路径视作经营者中后期的重要能力。调研要能说清从报价到利润的中间环节。可见销量和公开定价只能提供一部分信息，细看还要问复购、退款、人员、淡季和账期。</p>
+<ol><li>先列具体样本和目标客户，按城市、规模、服务难度和团队能力找相近对象。</li><li>沿客户入口、产品报价、成交、交付、复购画出链条，每一步标记实证和估计。</li><li>回到自身条件核一遍：客户能否接触、有人交付吗、收款前需要压住多少资源？</li><li>接触不到财务数据时保留区间和待确认项，避免把关注量、到店人数或同行数量折算成利润。</li></ol>
+</section>
+<section id="switch"><h2>旧业务维持现金，新方向单独验证</h2>
+<p>一个已经有收入的服务团队认为赛道往下走，想问是否要换。现场建议先用旧业务维持现金流，同时寻找能够看见的下一步。如果替代项目只有一个行业名，就还没到需要全面切换的阶段。旧业务若已失血，仍应先看缩量和停止投入的条件。</p>
+<p>一位农村内容创作者说，自己和此前参照的账号都卖过农产品，现在两边都挣不到钱。他在恢复流量和换对标之间犹豫。讲者认为两条路都可以试，先做更有把握的一条，再根据实际结果调整。这个例子里至少有两个变量：卖的产品还有没有利润空间，流量结构是否变了。只恢复播放量可能无法改善前者。</p>
+<p>另一个经营多年、拥有同城账号和团队的案例考虑用小团队切入超细分服务。讲者更在意一个细分项目能不能让一两个人做出结果。这是项目筛选条件，现场口述的收入上限缺少账目支持。团队既有规模也不能代替单个模式的验证。</p>
+<ul><li>比较旧业务的边际利润、履约负担与回款速度，决定维持还是缩量。</li><li>用公开数据区分视频、直播、商品三段可见表现。需要销量以外的更多证据才能谈净收入。</li><li>用少量同类作品或试单检验一个变量，约定什么时候暂停并切到备选方向。</li><li>对新岗位、新方向和换城市分别算机会成本。实地踩点能提供样本，迁移本身无法说明商业模型成立。</li></ul>
+</section>
+<section id="viral-traffic"><h2>热点来时，产品和后续内容都要接得上</h2>
+<p>有连麦者自述，一条围绕公共事件的视频获得过亿播放、数百万点赞。十多天过去，后续更新已经难以承接原来的热度。大盘数字来自现场口述，缺少持续受众数据与成交记录。</p>
+<p>讲者认为这类事件流量的问题是受众来得宽，持续关注理由和可购买产品可能都没准备好。他给出的顺序是尽快形成稳定的账号主题和人物定位，由团队持续产出相同人群愿意看的内容，再考虑承接产品。等到热度过去，能依靠的就是平常更新本身。</p>
+<p>还有一个艺术培训账号，自述两个月涨约一万粉，但没有卖课经验。粉丝增量提供了一个观察窗口，接下来可以看什么内容吸引到潜在学员、他们问什么、同类服务怎么报价交付。转写末段出现一个从招人账号转向商业产品的设想，具体产品尚未讲完。</p>
+<ul><li>追踪爆点后普通作品的回访、关注和主动询问，找出受众愿意为哪种内容留下来。</li><li>用贴合账号受众的产品做小范围承接，记录咨询到付款和履约的变化。</li><li>团队或机构的价值要回到能否快速形成内容和交付节奏。单次曝光无法证明签约的必要性。</li><li>开播前想清账号目标。招聘线索、课程咨询、店铺成交需要各自的转化口径。</li></ul>
+</section>
+<section id="starting-point"><h2>先积累本金和一项能交付的技能</h2>
+<p>一位二十多岁的听众问，如果重来会如何赚第一桶金。讲者回答先工作，同时攒本金和行业能力。小公司可能更容易看到从获客到交付的完整流程，岗位是否真正接触关键环节比公司大小更重要。</p>
+<p>听众随后把问题从陪伴经济缩小到线下服务获客，现场才有了可观察对象。可以关注哪家店的客户从哪来、谁报价、服务怎么组织、老客为何再买。主播提到行业刚起来时门槛有时较低，这种窗口属于例外，参与者仍要核自己的资金与能力。</p>
+<ul><li>岗位学习要选得具体，找一项能连续练习、接受反馈并独立交付的工作。</li><li>考察标杆时优先观察正常经营的交易过程，也记录淡季、失败的报价和流失客户。</li><li>把本金、技能和时间分开。如果其中一项缺口大，先用工作或小规模项目补齐。</li></ul>
+</section>
+<section id="trust"><h2>合作信用由小事和履约积累</h2>
+<p>问到熟人圈内如何销售时，讲者先承认自己没有做过来电者所在的行业，随后谈了更一般的信任机制。他认为短时间内可以展示一件做成的事，让对方知道自己能提供什么；长期信任要经过多次互相帮忙与按约交付。</p>
+<p>另一段有合伙双方对于出资和承诺理解分歧的口述。现场没有核实双方材料，具体责任无从判断。可复用的部分是把出资到账、装修或租赁等已发生费用、谁负责什么及退出约定放在一起核对。</p>
+<p>讲者也谈到对方偏好、真诚和利益规则对长期关系的影响。多年合作产生的信任属于累积经验，无法直接转移到另一项业务。原客户愿意接受原服务，新项目还要出示相关能力、边界和交付证据。</p>
+<ul><li>从小承诺开始留存兑现记录，让合作方知道进度与需要谁决策。</li><li>识别社交信任和商业授权各自覆盖的事项。相关经验可以缩短沟通，新责任需要独立达成约定。</li><li>把个人判断与可核事实分开；对有争议的口头承诺，以双方可对照的书面记录和付款证据推进。</li></ul>
+</section>
+</main>
+    <footer>2026 年 12 月 3 日直播答疑，约 48 分钟的转写。末尾尚未收束的一问未作结论，案例已经去敏。 · 本页为来源观点的整理，未核实数据保留不确定性。</footer>
+  </div>
+</body>
+</html>
