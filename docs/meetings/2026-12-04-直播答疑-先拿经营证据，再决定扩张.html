@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直播答疑 · 先拿经营证据，再决定扩张</title>
+  <meta name="description" content="从 AI 单人业务、留学咨询、区域门店和供应链连麦，提炼对标调研、试验成本、能力证明与现金缓冲的判断顺序。">
+  <!-- 风格来源：99_系统/design-md/claude/DESIGN.md；纯静态、自包含。 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #faf9f5;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --body-strong: #252523;
+      --muted: #6c6a64;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --surface-soft: #f5f0e8;
+      --surface-card: #efe9de;
+      --hairline: #e6dfd8;
+      --surface-dark: #181715;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --display: "Copernicus", "Tiempos Headline", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      --sans: "StyreneB", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font: 17px/1.85 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; }
+    header { padding: 96px 0 48px; border-bottom: 1px solid var(--hairline); }
+    header small { display: block; color: var(--muted); font-size: 13px; }
+    h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 400; }
+    h1 { margin: 24px 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.16; letter-spacing: -0.025em; }
+    header p { margin: 0; font-size: 19px; line-height: 1.8; color: var(--muted); }
+    main { padding-bottom: 64px; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 24px; }
+    h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.3; letter-spacing: -0.015em; }
+    h3 { margin: 32px 0 12px; color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1.5; }
+    p { margin: 0 0 20px; }
+    section > :last-child { margin-bottom: 0; }
+    strong { color: var(--body-strong); font-weight: 600; }
+    .lead { font-size: 19px; color: var(--body-strong); }
+    a { color: var(--primary-active); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--primary-active); outline-offset: 4px; border-radius: 4px; }
+    ul, ol { margin: 20px 0; padding-left: 26px; }
+    li { margin: 10px 0; padding-left: 2px; }
+    li::marker { color: var(--primary); }
+    .toc { margin: 32px 0 0; padding: 24px 32px; background: var(--surface-card); border: 0; border-radius: 12px; }
+    .toc h2, .toc h3 { margin: 0 0 12px; font: 500 16px/1.5 var(--sans); letter-spacing: 0; }
+    .toc ul, .toc ol { margin: 0; }
+    .toc a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration-color: var(--hairline); }
+    blockquote { margin: 32px 0; padding: 24px 28px; border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; background: var(--surface-soft); color: var(--body-strong); }
+    blockquote p:last-child { margin-bottom: 0; }
+    .card, .callout { margin: 24px 0; padding: 32px; background: var(--surface-card); border-radius: 12px; }
+    code { font: 0.88em/1.6 var(--mono); }
+    :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--surface-card); }
+    pre { max-width: 100%; margin: 28px 0; padding: 24px; overflow-x: auto; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark); overflow-wrap: normal; }
+    pre code { font-size: 14px; }
+    table { display: block; width: 100%; max-width: 100%; margin: 28px 0; border-collapse: collapse; overflow-x: auto; font-size: 15px; }
+    th, td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+    th { background: var(--surface-card); color: var(--ink); font-weight: 500; }
+    img, svg, video { max-width: 100%; height: auto; }
+    .source { color: var(--muted); font-size: 13px; }
+    footer { margin-bottom: 32px; padding: 24px 32px; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark-soft); font-size: 13px; line-height: 1.8; }
+    footer a, footer strong, footer .source { color: var(--on-dark); }
+    @media (max-width: 767px) {
+      .page { padding: 0 22px; }
+      header { padding: 48px 0 32px; }
+      h1 { font-size: 36px; line-height: 1.25; }
+      h2 { font-size: 28px; }
+      header p, .lead { font-size: 18px; }
+      section { padding: 36px 0; }
+      .toc, .card, .callout, footer { padding: 24px; }
+      blockquote { padding: 20px; }
+      main { padding-bottom: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <small>聚会 · 学习整理 / 2026-12-04</small>
+      <h1>直播答疑 · 先拿经营证据，再决定扩张</h1>
+      <p>从 AI 单人业务、留学咨询、区域门店和供应链连麦，提炼对标调研、试验成本、能力证明与现金缓冲的判断顺序。</p>
+    </header>
+    <main><nav class="toc" aria-label="主题目录"><h2>主题目录</h2><ul>
+<li><a href="#investigation">把扩张的疑问变成一张同行表</a></li>
+<li><a href="#capacity">单点验证过后，再谈区域复制</a></li>
+<li><a href="#proof">用直接掌握的结果证明可迁移能力</a></li>
+<li><a href="#cash-flow">把存量资金、持续收入和退路分开算</a></li>
+</ul></nav>
+<section id="investigation"><h2>把扩张的疑问变成一张同行表</h2>
+<p>一位独立经营者问 AI 业务该继续单干还是扩张。主持人要求把问题拆到<strong>实际需求、价格、财务与工作量</strong>，并举了自己调研时至少拆 10 家同行的例子。样本数量是他的工作习惯，判断力来自样本可比，以及每条信息能对应哪一步交易。</p>
+<p>把已有客户拆成进线、沟通、报价、签约、交付与回款，记录负责人和耗时。若需求集中在一个产品，却长期卡在交付，就测这个交付环节能否交接。若瓶颈在成交，则先确认多一个人究竟能解决渠道、跟单还是信任问题。直播未给出单人业务的实际账目，因此保留扩张问题。</p>
+<p>高壁垒专业留学咨询提供了一个渠道反例。泛留学同行有直播入口，但窄人群关心的是具体专业和资格。比较时先分开泛渠道与同客群渠道，观察引来的咨询能否进入专业沟通和真实报价。对矿山、光伏等自己没做过的细分项目，主持人也明确说缺少经验。</p>
+<ul>
+<li>对标用合法公开资料或获准访谈。记录客户是谁、怎样找到产品、实际卖什么、怎么收费、交付需要多少工时。</li>
+<li>同类账号看目标客户和询盘质量。播放、表单、有效咨询和成交分别记账。</li>
+<li>向有经验的人请教时先给一个决策、已知数据和缺口。把预算或产能为何会改变结论说清楚。</li>
+<li>行业名只是入口。AI、教培或门店的新机会仍需落实到具体产品；可比样本不足时，保留判断。</li>
+</ul></section>
+<section id="capacity"><h2>单点验证过后，再谈区域复制</h2>
+<p>体育培训经营者考虑跨到另一种线下服务，并以对方既有门店的数据作依据。答疑把<strong>新品牌从零开店</strong>和<strong>跑通后复制</strong>拆成两题。成熟门店的营业数字能提示看哪些指标，新地区仍需验证需求、店长和技师是否可供给，以及督导能否覆盖。</p>
+<p>一次供应链问答把“亲自下场”压缩成两个条件：启动要投多少、所需人才是否到位。主持人口头用 10 万、20 万作试错举例，前提是失败可承担。按这个逻辑，一个小试验也要算人员、订单承诺和退出后的支出，尤其要查试验的必要技能在谁手里。</p>
+<p>有门店稳定经营但招不到技师的经营者考虑跟朋友跨行业。跟着成熟团队能增加学习机会，仍需核对本人能承担什么工作。直播中的泛行业好坏和增店风险判断属于讲者看法，区域租金、用工、开业爬坡和已有利润都要用自己的数据复核。</p>
+<ul>
+<li>先区分对方老店、新品牌和目标地区三个样本，核真实单店损益、回头客和班次。</li>
+<li>把技师供给、培养周期和跨店管理成本写进单店模型。</li>
+<li>试单前写清成本上限、负责交付的人、观察的信号和停止时点。</li>
+<li>现有业务还能贡献现金时，单列维持经营所需资源，再比较新方向的投入。</li>
+</ul></section>
+<section id="proof"><h2>用直接掌握的结果证明可迁移能力</h2>
+<p>商业编导参与过已有账号从 1 到 10 的增长，接下来要选服务新手还是成熟创作者。主持人建议先用自己的账号检验一次 0 到 1，再实测两类客户。参与成熟项目说明编导能力有使用场景，独立起号更能回答由谁定位、选题、产出和复盘的问题。</p>
+<p>有产业带经验的电商经营者问全用 AI 做带货短视频是否可行。主持人认为方向难，来访者提到身边有拿到结果的人。两种信息可以同时成立。拆样本时把工具生成内容、选品、素材权利、成交、退货和履约放回同一条链，避免用一项效率代替业务验证。</p>
+<p>对 AI 产品经理的职业提问，主持人建议观察已经在承担更大职责的人。可比项包括他们独立负责什么、怎样处理跨团队约束、交出了哪些能复核的结果。这个办法也适用于从个人销售转向经营团队，核心能力要在新的岗位情境下再验证。</p>
+<ul>
+<li>比较新手与成熟账号客户时，分别核付费意愿、交付工作量、效果归因与复购。</li>
+<li>找样本时记录从哪个阶段介入。自己能复现的环节比项目名更能说明能力。</li>
+<li>向同行付费学习前写清当前瓶颈、要带回的工具或流程、回到业务后的验证条件。</li>
+<li>用沟通里的具体事实和可交接材料建立信任。私交与口头赞同容易被误当作交付承诺。</li>
+</ul></section>
+<section id="cash-flow"><h2>把存量资金、持续收入和退路分开算</h2>
+<p>消费品经营者问可否主动缩减出镜。主持人把问题转为<strong>持续税后收入能覆盖多少经常支出</strong>，并提醒消费水位可能随收入抬升，资产的购买力和收益也会变。来访者考虑减少场次，留下业务节奏和现金入口，再观察减量对经营的影响。</p>
+<p>另一组问答围绕负债和看似便宜的住房。议题的可复用部分是流动性：一次性的大额支出会同时挤压家庭必需支出、经营本金和应付债务。讨论中的个案金额、清偿排序和未来购买力预测缺少完整账目，以上仅保留两张账表各自要核的变量。</p>
+<p>合作讨论也反复出现兑现问题。主持人以既往关系破裂说明修复信任通常很费力，以明确合同条件说明可谈的付款和交付更容易对齐。整理时把长期关系和商业条款各自落实到可确认的承诺、时间和变更记录。</p>
+<ul>
+<li>区分账面存量、可即时动用余额、按月净流入和按月必需支出。</li>
+<li>为收入下行、出售困难和成本上升各留一个情形。租售比可作住房成本起点，还要考虑占用现金和可撤回性。</li>
+<li>变更开播频率时同时记录订单、现金和服务质量，避免用场次直接推算贡献。</li>
+<li>实际债务处置需要到期、担保、合同和专业意见。个案连麦只呈现流动性问题。</li>
+</ul></section></main>
+    <footer>参哥直播答疑 · 标题标注 13:30 · 录制约 61 分钟 · 本页为来源观点的整理，未核实数据保留不确定性。</footer>
+  </div>
+</body>
+</html>
