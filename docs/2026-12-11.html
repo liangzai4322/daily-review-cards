@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小而完整，交出结论 · 2026-12-11</title>
+<style>
+:root{
+--ink:#171717;--body:#4d4d4d;--mute:#666;--paper:#fff;--canvas:#fafafa;--soft:#f5f5f5;--line:#ebebeb;--line-strong:#a1a1a1;
+--blue:#0070f3;--blue-deep:#0761d1;--blue-soft:#d3e5ff;--cyan:#00dfd8;--cyan-deep:#126b70;--cyan-soft:#e9ffff;--violet:#7928ca;--violet-deep:#4c2889;--violet-soft:#f1ebfc;--pink:#ff0080;--pink-deep:#982456;--pink-soft:#fff0f7;
+--amber:#f5a623;--amber-deep:#855000;--amber-soft:#ffefcf;--red:#ee0000;--red-deep:#a81919;--red-soft:#fff1f1;--green:#216f53;--green-deep:#164d3a;--green-soft:#e8f5ef;--black:#000;
+--hero-bg:#111;--hero-text:#fff;--hero-sub:#c8c8c8;--rule-bg:#f8faff;--rule-ink:#202a3b;--quote-bg:#171717;--quote-ink:#f2f2f2;--footer-ink:#707070;--number-ink:#919191;--action-bg:#f4f9ff;
+--font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,SFMono-Regular,monospace;
+--display:56px;--display-leading:1.12;--display-weight:650;--display-track:-2px;--subtitle:23px;--subtitle-leading:1.5;--h2:30px;--h2-leading:1.3;--h3:20px;--body-size:17px;--body-leading:1.85;--body-weight:400;--strong-weight:650;--quote:29px;--quote-leading:1.55;--caption:12px;--caption-leading:1.7;--number:15px;--label:13px;--summary:19px;--note:14px;--risk:15px;
+--outer:36px;--safe:56px;--module:46px;--paragraph:18px;--row:12px;--small:8px;--tiny:4px;--large:32px;--quote-pad:28px;--indent:22px;--footer-gap:34px;--hero-gap:25px;
+--stroke:1px;--accent:3px;--chapter-line:2px;--number-width:34px;--tag-line:1px;--rule-edge:4px;--quote-edge:5px;--risk-edge:3px;--action-edge:3px;--example-edge:2px;--connector:28px;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--body);font:var(--body-weight) var(--body-size)/var(--body-leading) var(--font)}
+main{max-width:940px;margin:var(--outer) auto;padding:0 var(--small)}article{background:var(--paper);border:var(--stroke) solid var(--line);border-radius:0}
+header{padding:var(--safe);background:var(--hero-bg);color:var(--hero-text);border-top:var(--accent) solid var(--blue)}
+.date{font:var(--caption)/var(--caption-leading) var(--mono);letter-spacing:1px;color:var(--hero-sub);margin:0 0 var(--hero-gap)}
+h1{font-size:var(--display);font-weight:var(--display-weight);line-height:var(--display-leading);letter-spacing:var(--display-track);margin:0 0 var(--hero-gap)}
+.spectrum{color:var(--cyan);border-bottom:var(--stroke) solid var(--blue)}.subtitle{font-size:var(--subtitle);line-height:var(--subtitle-leading);color:var(--hero-sub);margin:0;max-width:660px}
+.content{padding:var(--safe)}section+section{margin-top:var(--module)}.eyebrow{font-size:var(--label);color:var(--blue-deep);font-weight:var(--strong-weight);margin:0 0 var(--small)}
+h2{color:var(--ink);font-size:var(--h2);line-height:var(--h2-leading);letter-spacing:-.7px;margin:0 0 var(--paragraph);border-top:var(--chapter-line) solid var(--line);padding-top:var(--paragraph)}
+h3{font-size:var(--h3);color:var(--rule-ink);margin:0 0 var(--small)}p{margin:0 0 var(--paragraph)}strong{font-weight:var(--strong-weight);color:var(--ink)}
+.core{font-size:var(--summary);line-height:var(--body-leading);border-left:var(--rule-edge) solid var(--blue);padding:var(--paragraph) var(--indent);background:var(--rule-bg);color:var(--rule-ink)}
+.row{padding:var(--paragraph) 0;border-bottom:var(--stroke) solid var(--line)}.row p{margin:0}.num{display:block;width:var(--number-width);font:var(--number)/1.6 var(--mono);color:var(--number-ink);margin-bottom:var(--small)}
+.component{border-left:var(--example-edge) solid var(--violet);background:var(--violet-soft);color:var(--violet-deep);padding:var(--paragraph) var(--indent);margin-top:var(--paragraph)}
+.component strong{color:var(--violet-deep)}.quote{background:var(--quote-bg);color:var(--quote-ink);font-size:var(--quote);line-height:var(--quote-leading);padding:var(--quote-pad);margin:var(--module) 0;border-left:var(--quote-edge) solid var(--cyan)}
+.quote small{font-size:var(--caption);color:var(--hero-sub);display:block;margin-top:var(--row)}
+.steps{list-style:none;margin:0;padding:0}.steps li{position:relative;padding:var(--row) 0 var(--row) var(--indent);border-left:var(--stroke) solid var(--line-strong)}.steps li:before{content:"";position:absolute;left:-4px;top:23px;width:7px;height:7px;background:var(--blue)}
+.steps b{display:block;color:var(--blue-deep);font-size:var(--body-size)}.steps span{display:block;font-size:var(--note)}
+.claim{display:block;border:var(--tag-line) solid var(--blue-soft);background:var(--action-bg);padding:var(--row) var(--paragraph);font-size:var(--note);color:var(--blue-deep);margin-top:var(--row)}
+.risk{border-left:var(--risk-edge) solid var(--amber);background:var(--amber-soft);color:var(--amber-deep);padding:var(--paragraph) var(--indent);font-size:var(--risk)}.risk strong{color:var(--amber-deep)}
+.boundary{font-size:var(--note);color:var(--mute);padding-top:var(--row)}.pink{border-bottom:var(--stroke) solid var(--pink);color:var(--pink-deep);background:var(--pink-soft)}
+.action{padding:var(--paragraph) var(--indent);border-left:var(--action-edge) solid var(--green);background:var(--green-soft);color:var(--green-deep)}.action strong{color:var(--green-deep)}
+.review{border-top:var(--accent) solid var(--ink);padding-top:var(--large)}.review h2{border:0;padding:0}.review .caption{font-size:var(--caption);color:var(--mute)}
+dl{margin:0}dt{font-size:var(--label);font-weight:var(--strong-weight);color:var(--ink);margin-top:var(--paragraph)}dd{margin:var(--tiny) 0 0;font-size:var(--note)}
+footer{border-top:var(--stroke) solid var(--line);padding-top:var(--paragraph);margin-top:var(--footer-gap);font-size:var(--caption);color:var(--footer-ink)}
+@media(max-width:1024px){:root{--outer:24px;--safe:44px;--module:40px;--display:50px}}
+@media(max-width:768px){:root{--outer:16px;--safe:32px;--display:44px;--h2:27px;--quote:26px}}
+@media(max-width:480px){:root{--outer:0px;--safe:24px;--display:37px;--subtitle:19px;--h2:25px;--body-size:16px;--module:34px;--quote:24px;--quote-pad:22px}main{padding:0}article{border-left:0;border-right:0}}
+@media(max-width:360px){:root{--safe:18px;--display:32px;--h2:23px;--quote:22px;--display-track:-1px;--indent:17px}}
+</style>
+</head>
+<body><main><article>
+<header><p class="date">认知卡片 · 2026 年 12 月 11 日</p><h1>小而完整，<br><span class="spectrum">交出结论。</span></h1><p class="subtitle">先解决一个真实问题，再决定系统要长多大。</p></header>
+<div class="content">
+<section><p class="eyebrow">01 · 用得起来</p><h2>用系统，本身也有成本</h2><p class="core">功能更多，并不自动让工作更轻。真正有用的组件，要让一件具体的事走到结果。</p><div class="row"><span class="num">一</span><h3>先看问题，再看入口</h3><p>助理能否接住问题、找到承接者、带回结论，比先把入口接进某个软件更值得确认。</p></div><div class="row"><span class="num">二</span><h3>先做完整的小块</h3><p>小组件可以复用，暂时用不上的大系统却仍要学习、录入和维护。删减与叠功能是两种不同的优化。</p></div><div class="component"><strong>一个判断信号</strong><br>如果所有优化建议都觉得好，先确认自己是否真正了解这个对象。能说清哪些暂时不用做，才有取舍。</div></section>
+<blockquote class="quote">“你要给我一个汇报，<br>一个结论。”<small>本人复盘原话 · 表达期望，尚不等于全流程已验收</small></blockquote>
+<section><p class="eyebrow">02 · 分工与价值</p><h2>谁能做，和该不该做，分开判断</h2><p>AI 全做、人机各半、本人做，是工作分工。每一类里，依然有重要和不重要的事情。</p><ol class="steps"><li><b>列出真实事项</b><span>先明确动作与对象，避免只剩“继续优化”。</span></li><li><b>判断分工与重要性</b><span>可委托不代表优先；必须本人做也不代表更有价值。</span></li><li><b>收回同一事项的结论</b><span>核结果、人工介入和剩余阻碍，不能只看任务是否派出。</span></li></ol><p class="boundary">以上是本人方法与期望；持续稳定、无人值守和净节时仍需运行证据。</p></section>
+<section><p class="eyebrow">03 · 速度的证据</p><h2>预估几秒，还不是实测收益</h2><p>替换脆弱的重复操作是方案方向。方案的速度预估、真实流程完成、节省人工和业务收益，需要分别验证。</p><div class="risk"><strong>“100 倍”保留为目标。</strong><br>没有相同输入、相同验收口径的测量，就不能写成已获得的提升。</div><span class="claim">比较一个完整实例：结果是否合格？人工做了几次？异常和维护花了多少？</span><p class="boundary">核验方法为 AI 建议，尚未成为新的执行承诺。</p></section>
+<section><p class="eyebrow">04 · 留出收尾</p><h2>兴奋工作，也会挤掉休息</h2><p>本人注意到持续操作让休息边界变模糊。一次十分钟停顿中拆清任务，是有用的个人体验；它不证明思考工作等同恢复。</p><p><span class="pink">额度用得多、工具改得快、本人更省心，是不同结果。</span></p><div class="action"><strong>保留一件小而完整的结果。</strong><br>再看它是否真正减少重复操作和盯守。恢复与生活改善也可以独立有价值。</div><p class="boundary">这里提炼的是复盘原则，不给出固定休息时长或医学结论；具体事项仍以私有记录为准。</p></section>
+<section class="review"><p class="eyebrow">最后 · 第三人称审视</p><h2>工具的进展，要接回人的结果</h2><p>这次复盘里，他开始主动缩小工具规模、要求明确结论，同时也看见休息被挤占。优化的满足感已有表达，净收益还缺同等具体的证据。</p><dl><dt>主要问题</dt><dd>优化活动具体，结果证据还不够具体。</dd><dt>最迫切</dt><dd>先明确对象与验收，避免把预估当成收益。</dd><dt>长期最重要</dt><dd>让真实使用决定系统去留，保留休息与收尾空间。</dd><dt>建议</dt><dd>下一次留下一个完整实例的结果和人工代价；这是建议，不自动新增任务。</dd></dl><p class="boundary">行动清单：无新增承诺。</p></section>
+<footer>来源：当日私有日省的脱敏原则提炼。个人体验、方法、未验证判断与 AI 建议分别保留。</footer>
+</div></article></main></body>
+</html>
