@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日复盘 · 2026年12月13日</title>
+<style>
+:root{--paper:#fff;--canvas:#f5f5f5;--ink:#111;--body:#39393b;--muted:#707072;--line:#cacacb;--soft-line:#e5e5e5;--hero-bg:#111;--hero-ink:#fff;--hero-note:#cfcfcf;--fact-bg:#f5f5f5;--fact-ink:#151515;--fact-note:#555;--fact-line:#d5d5d5;--fact-number:#454545;--quote-bg:#ededed;--quote-ink:#161616;--quote-note:#646464;--quote-line:#bababa;--method-bg:#fafafa;--method-ink:#242424;--method-note:#5e5e60;--method-line:#d6d6d6;--result-bg:#f2f3f2;--result-ink:#202320;--result-note:#5c625c;--result-line:#d4d9d4;--risk-bg:#f2efeb;--risk-ink:#443b32;--risk-note:#655d55;--risk-line:#d6cdc4;--action-bg:#e9eeec;--action-ink:#223f32;--action-note:#476151;--action-line:#bdcdc3;--review-bg:#f1f1f1;--review-ink:#252525;--review-note:#5a5a5c;--review-line:#d0d0d0;--foot-bg:#fff;--foot-ink:#777;
+--display:60px;--subtitle:23px;--heading:27px;--subheading:20px;--text:17px;--small:14px;--date:13px;--number:42px;--quote:25px;--note:15px;--rule:18px;--risk:16px;--action:19px;--weight-heavy:850;--weight-head:750;--weight-body:400;--weight-bold:650;--line-body:1.85;--line-head:1.12;--track-tight:-2px;--track-meta:2px;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:30px;--s8:36px;--s9:48px;--s10:64px;--gutter:54px;--width:850px;--hair:1px;--strong-line:3px;--number-width:58px;--quote-bar:5px;--section-rule:1px;--rule-indent:20px;--risk-border:2px;--action-border:3px;--footer-rule:1px;--radius:0px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--body);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:var(--text);line-height:var(--line-body)}main{max-width:var(--width);margin:var(--s8) auto;background:var(--paper);border-radius:var(--radius)}header{padding:var(--s9) var(--gutter) var(--s10);background:var(--hero-bg);color:var(--hero-ink)}.date{font-size:var(--date);letter-spacing:var(--track-meta);color:var(--hero-note);margin:0 0 var(--s8)}h1{font-size:var(--display);font-weight:var(--weight-heavy);line-height:var(--line-head);letter-spacing:var(--track-tight);margin:0 0 var(--s6);overflow-wrap:anywhere}.subtitle{font-size:var(--subtitle);line-height:1.55;margin:0}.lead{color:var(--hero-note);font-size:var(--note);margin:var(--s5) 0 0}section{padding:var(--s9) var(--gutter);border-bottom:var(--section-rule) solid var(--soft-line)}h2{font-size:var(--heading);line-height:1.35;color:var(--ink);font-weight:var(--weight-head);margin:0 0 var(--s6)}h3{font-size:var(--subheading);line-height:1.5;margin:var(--s6) 0 var(--s2);font-weight:var(--weight-bold)}p{margin:var(--s3) 0}.eyebrow{font-size:var(--small);color:var(--muted);margin:0 0 var(--s3)}.facts{background:var(--fact-bg);color:var(--fact-ink);border-color:var(--fact-line)}.fact{padding:var(--s5) 0;border-top:var(--hair) solid var(--fact-line)}.fact:first-of-type{padding-top:0;border-top:0}.fact b{font-size:var(--subheading)}.fact small{display:block;font-size:var(--note);color:var(--fact-note)}.num{display:inline-block;font-size:var(--number);font-weight:var(--weight-heavy);line-height:1;min-width:var(--number-width);color:var(--fact-number);margin-right:var(--s3)}blockquote{background:var(--quote-bg);color:var(--quote-ink);border-left:var(--quote-bar) solid var(--quote-line);padding:var(--s6);margin:var(--s6) 0;font-size:var(--quote);line-height:1.6;font-weight:var(--weight-bold)}blockquote cite{display:block;color:var(--quote-note);font-style:normal;font-size:var(--small);font-weight:var(--weight-body);margin-top:var(--s3)}.method{background:var(--method-bg);color:var(--method-ink);border-color:var(--method-line)}.rule{border-left:var(--strong-line) solid var(--method-line);padding-left:var(--rule-indent);font-size:var(--rule);margin:var(--s5) 0}.rule small{display:block;font-size:var(--note);color:var(--method-note)}.results{background:var(--result-bg);color:var(--result-ink);border-color:var(--result-line)}.results strong{font-weight:var(--weight-bold)}.results .caption{font-size:var(--small);color:var(--result-note);border-top:var(--hair) solid var(--result-line);padding-top:var(--s4)}.risk{background:var(--risk-bg);color:var(--risk-ink);font-size:var(--risk);border-left:var(--risk-border) solid var(--risk-line)}.risk p:last-child{color:var(--risk-note)}.action{background:var(--action-bg);color:var(--action-ink);border-left:var(--action-border) solid var(--action-line)}.action .decision{font-size:var(--action);font-weight:var(--weight-bold)}.action .boundary{font-size:var(--note);color:var(--action-note)}.review{background:var(--review-bg);color:var(--review-ink);border-color:var(--review-line)}.review .advice{font-size:var(--note);color:var(--review-note);padding-top:var(--s4);border-top:var(--hair) solid var(--review-line)}footer{padding:var(--s6) var(--gutter);background:var(--foot-bg);color:var(--foot-ink);font-size:var(--date);border-top:var(--footer-rule) solid var(--line)}strong{font-weight:var(--weight-bold)}.closing{font-size:var(--subheading);font-weight:var(--weight-head)}
+@media(min-width:1200px){main{margin:var(--s9) auto}header{padding-top:var(--s10)}}
+@media(max-width:900px){:root{--gutter:38px;--display:52px;--s10:54px}main{margin:var(--s5)}}
+@media(max-width:640px){:root{--gutter:26px;--display:42px;--heading:24px;--subtitle:20px;--s9:34px}main{margin:0}h1{letter-spacing:-1px}}
+@media(max-width:390px){:root{--gutter:20px;--display:35px;--text:16px;--quote:22px;--number:35px;--number-width:46px;--s6:20px;--s9:30px}.date{letter-spacing:1px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="date">今日复盘 · 2026年12月13日</p>
+<h1>能力更强了。<br>结果还要验。</h1>
+<p class="subtitle">装好了、运行了、用户用上了，<br>分别需要各自的证据。</p>
+<p class="lead">这一天有真实进展，也有清楚的缺口。让成功停在证据支持的位置，再决定下一步。</p>
+</header>
+<section class="facts">
+<p class="eyebrow">一 · 进展与边界</p><h2>同一个项目，三层结果</h2>
+<div class="fact"><span class="num">01</span><b>系统安装：本人确认完成</b><small>电脑安装了Linux，内网可以使用，隧道连接也被提及；这是安装与局部使用层面的进展。</small></div>
+<div class="fact"><span class="num">02</span><b>跨网络访问：仍有失败</b><small>本人用多台手机、流量和WiFi测试：部分链接打不开，部分WiFi可用。不能把内网可用写成所有网络可用。</small></div>
+<div class="fact"><span class="num">03</span><b>后台服务：是新用途思路</b><small>考虑让Linux分担其他电脑的服务压力；本轮未记录实际迁移和稳定运行回执。新用途也需要独立验收。</small></div>
+<blockquote>“我只想说任何一个环境网络下，我是任何一个手机我打开都能用。”<cite>本人对最终使用体验的要求</cite></blockquote>
+<p>这句话比“服务器装好了”更接近真正的成功标准：使用者不需要理解部署过程，打开以后能够做成要做的事。</p>
+</section>
+<section class="method">
+<p class="eyebrow">二 · 可复用的方法</p><h2>把验收放回使用现场</h2>
+<div class="rule"><strong>先写结果，再选实现</strong><small>谁，在什么环境，看到什么，才算成功。把“任意手机直接打开”与“先装客户端才能连”分别记录。</small></div>
+<div class="rule"><strong>分层留证，逐层收口</strong><small>安装、运行、网络可达、最终使用分开核验。一层成功，只关闭这一层的问题。</small></div>
+<div class="rule"><strong>让失败测试缩小问题</strong><small>换设备和网络产生了新信息。本轮只有同一实验的一组反馈，不能按手机数或复述次数增加成功样本。</small></div>
+<div class="rule"><strong>用途改变，保留原目标状态</strong><small>后台运行服务可能有价值；这仍是待验证方向。原来的访问目标未达，不因用途重述而自动完成。</small></div>
+</section>
+<section class="results">
+<p class="eyebrow">三 · 工作与经营</p><h2>清单更顺，经营结果仍缺证</h2>
+<p>本人感到“列清单，再挨个交给AI”的节奏很顺畅，也自述实现了批量设备操作、产品上传、ThinkSmart的小更新和时间用途绘图。</p>
+<p><strong>这些是能力与体验上的进展。</strong>产品上传是否实际发布、发布了多少、有没有客户反馈，本轮没有足够回执。</p>
+<p>同时，本人明确说今天没有补单。想用AI变现的方向出现了，小红书获客报告仍是需求；没有形成已验证的新商业方案。</p>
+<p class="caption">发布数、报价数、成交数和有效客户对话数未记录。未记录不是零；模型额度消耗也不能换算成收入、净节时或生产效率。</p>
+</section>
+<section>
+<p class="eyebrow">四 · 数据留存</p><h2>刚做完，与接下来准备</h2>
+<p>ThinkSmart希望同时保留完成事实和下一步计划；清单带完成标记，也不能代替每个子功能的验收。</p>
+<p>“准备冥想十分钟”属于计划，不能直接记成已经冥想十分钟。同一事实在录音与清单中重复出现，只增加出处，不增加次数。</p>
+<p class="closing">记录留住证据，计划保留未完成态。</p>
+</section>
+<section class="risk">
+<p class="eyebrow">五 · 仍待核实</p><h2>不要补齐缺失的结果</h2>
+<p>公网访问的最终状态、数据备份与恢复验证、批量上传后的实际发布数量、自动回复的持续稳定性，都尚缺完整回执。</p>
+<p>模型名称与版本的口述存在转写不确定；使用体验不能证明具体产品权益。私有业务明细、人员、健康和提醒信息不进入这张公开卡片。</p>
+</section>
+<section class="action">
+<p class="eyebrow">六 · 下一步</p><h2>唯一动作：待本人确定</h2>
+<p class="decision">获客与补单还没有形成一个具体、可验收的下一轮承诺。</p>
+<p>建议先从现有需求中确定一个结果，再判断新增能力是否直接支持它；不要为了填满清单，把系统维护自动变成经营主动作。</p>
+<p class="boundary">这是复盘建议，未创建任务、排业务日程或触发项目操作。没有已设的上一轮唯一动作，也不累计失约次数。</p>
+</section>
+<section class="review">
+<p class="eyebrow">七 · 第三人称审视</p><h2>热情已有，证据要跟上</h2>
+<h3>行为模式</h3><p>他迅速把想法交给AI，喜欢清单带来的推进感；真实测试也能让他看清局部可用与最终体验的差距。</p>
+<h3>最大的缺口</h3><p>工作顺畅的感受很强，外部结果的记录较弱。新增能力是否改善经营，现在还回答不了。</p>
+<h3>给他的建议</h3><p>保留试验热情，每个试验先写一句可观察的成功标准。结果没有达到，就把缺口保留到下一步。</p>
+<p class="advice">未新增行动承诺；以上为基于本轮记录的建议，不作人格、动机或健康判断。</p>
+</section>
+<footer>2026年12月13日 · 主要复盘前一日 · 去敏认知摘录 · Nike黑白排版风格</footer>
+</main>
+</body>
+</html>
