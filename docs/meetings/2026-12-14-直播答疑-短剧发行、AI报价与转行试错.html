@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新生意，谁会买单？</title>
+  <meta name="description" content="短剧有了成片，却还没有发行渠道。有人想把 AI 服务卖到十几万元，却说不清门店如何验收。这六组问答里，哪一个问题该在花钱前问？">
+  <!-- 风格来源：99_系统/design-md/claude/DESIGN.md；纯静态、自包含。 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #faf9f5;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --body-strong: #252523;
+      --muted: #6c6a64;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --surface-soft: #f5f0e8;
+      --surface-card: #efe9de;
+      --hairline: #e6dfd8;
+      --surface-dark: #181715;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --display: "Copernicus", "Tiempos Headline", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      --sans: "StyreneB", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font: 17px/1.85 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; }
+    header { padding: 96px 0 48px; border-bottom: 1px solid var(--hairline); }
+    header small { display: block; color: var(--muted); font-size: 13px; }
+    h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 400; }
+    h1 { margin: 24px 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.16; letter-spacing: -0.025em; }
+    header p { margin: 0; font-size: 19px; line-height: 1.8; color: var(--muted); }
+    main { padding-bottom: 64px; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 24px; }
+    h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.3; letter-spacing: -0.015em; }
+    h3 { margin: 32px 0 12px; color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1.5; }
+    p { margin: 0 0 20px; }
+    section > :last-child { margin-bottom: 0; }
+    strong { color: var(--body-strong); font-weight: 600; }
+    .lead { font-size: 19px; color: var(--body-strong); }
+    a { color: var(--primary-active); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--primary-active); outline-offset: 4px; border-radius: 4px; }
+    ul, ol { margin: 20px 0; padding-left: 26px; }
+    li { margin: 10px 0; padding-left: 2px; }
+    li::marker { color: var(--primary); }
+    .toc { margin: 32px 0 0; padding: 24px 32px; background: var(--surface-card); border: 0; border-radius: 12px; }
+    .toc h2, .toc h3 { margin: 0 0 12px; font: 500 16px/1.5 var(--sans); letter-spacing: 0; }
+    .toc ul, .toc ol { margin: 0; }
+    .toc a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration-color: var(--hairline); }
+    blockquote { margin: 32px 0; padding: 24px 28px; border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; background: var(--surface-soft); color: var(--body-strong); }
+    blockquote p:last-child { margin-bottom: 0; }
+    .card, .callout { margin: 24px 0; padding: 32px; background: var(--surface-card); border-radius: 12px; }
+    code { font: 0.88em/1.6 var(--mono); }
+    :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--surface-card); }
+    pre { max-width: 100%; margin: 28px 0; padding: 24px; overflow-x: auto; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark); overflow-wrap: normal; }
+    pre code { font-size: 14px; }
+    table { display: block; width: 100%; max-width: 100%; margin: 28px 0; border-collapse: collapse; overflow-x: auto; font-size: 15px; }
+    th, td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+    th { background: var(--surface-card); color: var(--ink); font-weight: 500; }
+    img, svg, video { max-width: 100%; height: auto; }
+    .source { color: var(--muted); font-size: 13px; }
+    footer { margin-bottom: 32px; padding: 24px 32px; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark-soft); font-size: 13px; line-height: 1.8; }
+    footer a, footer strong, footer .source { color: var(--on-dark); }
+    @media (max-width: 767px) {
+      .page { padding: 0 22px; }
+      header { padding: 48px 0 32px; }
+      h1 { font-size: 36px; line-height: 1.25; }
+      h2 { font-size: 28px; }
+      header p, .lead { font-size: 18px; }
+      section { padding: 36px 0; }
+      .toc, .card, .callout, footer { padding: 24px; }
+      blockquote { padding: 20px; }
+      main { padding-bottom: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <small>聚会 · 学习整理 / 2026 年 12 月 14 日</small>
+      <h1>新生意，谁会买单？</h1>
+      <p>短剧有了成片，却还没有发行渠道。有人想把 AI 服务卖到十几万元，却说不清门店如何验收。这六组问答里，哪一个问题该在花钱前问？</p>
+    </header>
+    <main><nav class="toc" aria-label="主题目录"><h2>主题目录</h2><ol><li><a href="#release">拍完短剧，谁来发行？</a></li><li><a href="#question">三座城，先去哪开店？</a></li><li><a href="#ai">十几万的 AI 服务怎么验收？</a></li><li><a href="#channel">八千粉丝里有多少买家？</a></li><li><a href="#cash">轻资产为何也会亏大钱？</a></li><li><a href="#transition">转行能带走什么？</a></li></ol></nav><section id="release"><h2>拍完短剧，谁来发行？</h2>
+<p class="lead">一位出资人拿到了成片，却说不清谁能把它送到观众面前。拍摄团队这时告诉他，宣传和发行还要花钱。他最想知道，能不能收回一点？</p>
+<p>讲者也讲起自己的一次经历。他先说投了 300 万元，后来又把总损失说成 350 万元。两次说法都是口述，差额究竟花在哪里，现场没有账单。连线者另报了一个没有清楚单位的数，两笔经历应当分开看。</p>
+<p>成片能证明制作完成。要判断再花一笔钱能换回什么，还得从观众付款倒着问。观众在哪里看到这部剧，谁负责把它推到那里，平台按什么条件结算，最后有多少钱能分到出资人手里？现场没有提供发行报价、渠道承诺或分账记录，讲者对回收前景的悲观判断也就无法核算。</p>
+<h3>把“已经花了”和“还要花的”分两栏</h3>
+<ul><li><strong>已经完成的工作。</strong>写清交付了哪些成片、哪些版本还得另做。过去花的钱可以解释损失，却不能证明下一笔值得付。</li><li><strong>接下来买的服务。</strong>分清渠道接洽、实际上架和获得推广各由谁负责。只答应介绍发行方，能验收的结果就只到介绍为止。</li><li><strong>可核对的回款。</strong>向对方要一份同类项目从播放到结算的实例，确认扣掉渠道和推广费用后，谁在什么时间收到了多少。</li><li><strong>另一个目标。</strong>连线者后来提到可以不求盈利。如果目的是展示作品，可以比较小范围放映和完整宣发分别能触达谁，不必沿用原来的回本目标。</li></ul>
+</section>
+<section id="question"><h2>三座城，先去哪开店？</h2>
+<p>一位餐饮经营者想从代理品牌转向自创品牌，挑了三处备选地点。留在原来的城市，担心和自己代理的店争客人。回熟悉的家乡，同行已经不少。去一个还没见过同类店的地方，又担心顾客不认。</p>
+<p>这三个顾虑都具体，却各自需要不同的证据。问哪座城市前景好，旁人只能凭印象投票。<strong>把地点换成一个能观察的现象，才知道该去哪里查。</strong></p>
+<table><thead><tr><th scope="col">备选地点</th><th scope="col">先求证什么</th><th scope="col">可能改变选择的发现</th></tr></thead><tbody><tr><td>已有门店的城市</td><td>两家店会争同一批客人吗？</td><td>新店咨询大多来自旧客，新增需求有限。</td></tr><tr><td>同行密集的家乡</td><td>相近价位的店，平日靠什么时段和客群做生意？</td><td>周末排队，工作日却很少有人来。</td></tr><tr><td>同类店少的地区</td><td>当地人在同一种用餐场景里吃什么？</td><td>已有别的菜品满足需求，顾客不愿换。</td></tr></tbody></table>
+<p class="source">表中是整理者设计的调查问题和假设情形，三地均没有现场调查结果。</p>
+<p>另一位经营者想在单店做到 80 分后再扩张，或同时开几家各做六七十分。讲者建议先开出第一家，边做边调整。分数是提问者的比喻。把它换成可观察的条件，譬如负责人离店后，员工能否独立接单、处理投诉、完成对账，第二家店缺什么就清楚多了。</p>
+<p>同样的困难也出现在转型问题里。一家建材企业说约八成业务来自出口，有厂房和土地，想从几个热门行业里挑一个。厂房能说明手上有什么，下一句还得说清<strong>现有客户愿意再买什么，以及谁有能力把货交给客户。</strong></p>
+</section>
+<section id="ai"><h2>十几万的 AI 服务怎么验收？</h2>
+<p>提问者有技术背景，也认识潜在搭档。他设想给两类门店做 AI 提效，先以咨询切入，再交付产品，单客设想收费十几万元。讲到这里，项目已经有了行业、技术名称和价格，还没有出现一家具体门店的一天。</p>
+<p>讲者连续追问，有没有做成的应用，现场需要什么设备，已有的产品或模型能处理多少工作。提问者解释了把技术人员带到业务现场的做法，又问有外部资金能否先培育市场。两个人谈的其实是两件事。<strong>资金能买到开发时间，客户愿意验收的结果仍要另外证明。</strong></p>
+<p>讲者说自己没见过足够成熟的案例，这是他接触到的样本。提问者最后提出先做出案例再谈复制，现场并未展示试点、合同或付款。十几万元只代表报价设想。</p>
+<h3>把提效写进一份试用说明</h3>
+<p>以门店整理预约变更为例，下面是整理者补写的演示，原对话没有报告这项实施。</p>
+<ol><li><strong>记一次原流程。</strong>谁接到改期请求，查哪张表，通知到谁才算办完？记下处理时间和漏改次数。</li><li><strong>划出交付范围。</strong>先让工具整理待确认清单，员工核实冲突后再改日程。说明需要接入哪些系统，什么情况下必须交回人工。</li><li><strong>用同一批情形比较。</strong>既看一次成功的情况，也算重复预约、临时取消、复核和返工。节省的时间要扣掉新增操作。</li><li><strong>区分试用和购买。</strong>让使用者确认流程是否省事，让预算负责人说明愿意为什么结果付费。移到第二家店时，另记一次配置和培训工时。</li></ol>
+</section>
+<section id="channel"><h2>八千粉丝里有多少买家？</h2>
+<p>一位做工业材料的经营者说，账号积累了约 8,000 名粉丝，增长开始放慢。他希望借助直播间找合作伙伴。讲者先问想怎么合作，得知需要帮助开拓市场后，直接说自己接触不到这类客户。对方又解释了一遍产品能做什么，合作依然没有往下走。</p>
+<p>两人缺的是一条通往采购者的路。产品解释得再详细，也无法从中推断主播能接触哪类工厂、能安排谁试用、谁有权下单。连线里提到的产品表现和行业排名没有得到核实，粉丝数也没有对应的询单记录。</p>
+<p>同一场里，另一位经营者经熟人推荐来了解付费交流，主动询问怎样进一步接触，主持方随即安排助理对接。还有店主愿意付费咨询短视频账号。这里看得见的是<strong>推荐、询问、转交</strong>三个动作，缺少报价确认和付款结果。直播间本身也在推介服务，听取建议时要把这个背景算进去。</p>
+<h3>沿着一次询问往下找</h3>
+<ul><li>有人愿意谈合作，先问他认识的客户通常买什么，和这次希望接触的买家是否重合。</li><li>把希望对方做的事说清。介绍一个试用客户、帮忙运营账号和持续销售产品，需要的能力各不相同。</li><li>像开播刚七天就想判断供应链方向的珠宝从业者，可以先查同行把什么货卖给谁、如何补货，再看直播带来的询问能否接到同一环节。</li><li>做海外软件的连线者强调，同类产品多时要比渠道和转化。比较时可以沿同一批访问记录追到咨询、付费和服务成本。现场没有足以计算转化率的数据。</li></ul>
+</section>
+<section id="cash"><h2>轻资产为何也会亏大钱？</h2>
+<p>开头保留下来的半段对话里，讲者困惑于一家靠业务逐步投入的团队怎么会累计亏到数百万元。他拿建厂的一次性投入作比较，又特意把存货单列。连线者把问题归到多年的人均产出。缺了开头的经营背景和历年账目，能留下的是两个待查方向。</p>
+<p><strong>一次要拿出多少钱，和每个月要继续付多少钱，得分开算。</strong>一批货没有卖掉，现金会停在库存里。团队接的单不足以覆盖长期用人成本，缺口会反复出现。把两项都笼统归成“轻资产”，很容易漏掉其中一项。</p>
+<p>另一位服务商说，一个合作多年的客户约占四成业务，担心未来结款变慢，人员相关支出仍要按时承担。连线因声音问题改为文字，现场没有后续答复。业务占比并不能直接换算成应收款占比，更不能据此断定对方已经逾期。</p>
+<h3>一次回款推迟，会先影响哪件事？</h3>
+<ol><li>把这位客户已经完成的服务、尚待验收的服务、已开票未到账的部分分列，分别标明预计收款日。</li><li>在同一条时间线上标出下一次发薪、供应商结算和必须继续交付的节点，看哪一项最先到。</li><li>再试算一次。如果这笔钱错过了最早的付款日，现有余额能否撑到下一次确定的入账？</li><li>最后模拟停止接单。已经收钱尚未交付的订单、售后和收尾仍要有人负责。讲者说旺季的收入可能要为以后买单，这正是需要逐项核对的部分。</li></ol>
+<p class="source">上述试算是整理建议。现场没有这家企业的余额、收款日或实际缺口，无法据此给出金额。</p>
+</section>
+<section id="transition"><h2>转行能带走什么？</h2>
+<p>一位有稳定工作的人，因熟悉某种特产的产地，想辞职去另一个市场开精品店。讲者对线下前景很悲观，却没有给出当地销量。他真正追问的是，提问者是否考察过市场，能不能独立经营，以及试错之后还能否回到原来的生活。</p>
+<p>把辞职、租店、备货拆开，就能看见先后顺序。知道从哪里拿货，只解决了供给。到目标商圈看谁在买、在什么场合买、同价位还会选什么，才有机会判断当地需求。若能在保留原有收入时先了解一轮真实成交，再决定是否承担固定支出，就多了一次改主意的机会。</p>
+<p>已经做过生意的人也会卡在这里。有人过去凭一个大客户拿到高收益的设计单，项目减少后找不到下一单。另一人的旧业务仍有收入，自己空闲后总想换赛道。前者缺的是能重复获得订单的办法，后者先要辨认自己追求的是短期机会、长期兴趣，还是只想填满空闲。</p>
+<h3>挑一个能看清过程的同行</h3>
+<p>讲者举例，做到一百万规模的人，先研究一千万规模的同行，比直接研究百亿企业容易找到可学的动作。数字只是说明距离。若对方靠你接触不到的渠道成交，哪怕规模接近，照搬他的做法也很难解释结果。</p>
+<ul><li><strong>列出能带走的能力。</strong>讲者用自己举例，愿意做营销、渠道和核算，却不喜欢现场管理和频繁应酬。新项目每天最费时间的那件事，恰好可能是自己最不愿做的。</li><li><strong>追问第一条消息从哪来。</strong>与其问成功者下一行做什么，可以请他还原第一次发现机会、找到客户、决定投入时各看到了什么。</li><li><strong>给反对意见留位置。</strong>请做过同类项目的人指出一个最容易算错的环节。急着解释自己为什么特殊，可能就听不到对方下一次提醒。</li><li><strong>分清收入问题和生活问题。</strong>讲者回忆自己业务顺利时依然不满足。若想改变的是每天怎么过，可以先写出希望保留的时间和活动，再看开店会把这些时间还给自己，还是进一步占用。</li></ul>
+<div class="callout"><strong>试着这样问同行</strong><p>我能拿到货，还没在这个商圈卖过。你开第一家店时，第一批回头客为什么又来？哪一项成本是开门以后才发现漏算的？如果今天只能先核实一件事，你会先看哪笔订单？</p><small>整理者根据这场问答改写的提问示例。</small></div>
+</section></main>
+    <footer>2026 年 12 月 14 日经营直播连麦，所据录音长 59 分 05 秒。起始问答缺前文，仅取可确认部分。案例已匿名，练习和追问由整理者补写 · 本页为来源观点的整理，未核实数据保留不确定性。</footer>
+  </div>
+</body>
+</html>
