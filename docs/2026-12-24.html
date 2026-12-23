@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>认知卡片 · 2026-12-24 · 让一个选择落地</title>
+<style>
+:root{
+--canvas:#fff;--page:#fafafa;--ink:#171717;--body:#282828;--muted:#626262;--faint:#747474;--line:#dfdfdf;--line-strong:#c7c7c7;--emerald:#3ecf8e;--green-deep:#177550;--green-soft:#eaf9f1;--green-border:#a4dec1;--night:#1c1c1c;--night-body:#e3e3e3;--night-muted:#bcbcbc;--night-line:#4a4a4a;--header-ink:#212121;--header-meta:#6a6a6a;--core-ink:#111e17;--core-sub:#315944;--fact-bg:#f8f8f8;--fact-title:#333;--fact-body:#484848;--fact-line:#e9e9e9;--thinking-bg:#f5f9f7;--thinking-title:#1d4632;--thinking-body:#375544;--thinking-line:#d8e8df;--quote-bg:#f1f1f1;--quote-ink:#242424;--quote-source:#686868;--rule-line:#e2e2e2;--rule-num:#167149;--action-bg:#f3fbf7;--action-title:#16432c;--action-body:#365243;--risk-bg:#f7f6f2;--risk-line:#dcd9ce;--risk-title:#504837;--risk-body:#605b50;--footer-ink:#666;--footer-line:#ececec;
+--f-display:48px;--f-deck:22px;--f-meta:13px;--f-eyebrow:12px;--f-section:28px;--f-subtitle:19px;--f-body:17px;--f-lead:20px;--f-number:14px;--f-label:12px;--f-quote:25px;--f-quote-by:13px;--f-step:18px;--f-caption:14px;--f-action:21px;--f-risk:16px;--f-third:24px;--f-source:12px;--w-display:500;--w-body:400;--lh-body:1.85;--lh-heading:1.22;--tracking:-1.4px;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:32px;--space-8:40px;--space-9:48px;--space-10:64px;--space-11:80px;--space-12:96px;
+--rule:1px;--strong-rule:3px;--accent-rule:6px;--number-size:30px;--mark-gap:12px;--block-inset:24px;--quote-rule:4px;--risk-rule:2px;--section-rule:1px;--marker-width:18px;--card-width:880px;--main-radius:0px
+}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--body);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;font-size:var(--f-body);line-height:var(--lh-body);font-weight:var(--w-body)}main{max-width:var(--card-width);margin:var(--space-9) auto;background:var(--canvas);border:var(--rule) solid var(--line);border-radius:var(--main-radius)}header,section,footer{padding:var(--space-8) var(--space-9)}header{padding-top:var(--space-10);border-top:var(--accent-rule) solid var(--emerald);color:var(--header-ink)}.eyebrow{font-size:var(--f-eyebrow);letter-spacing:2px;text-transform:none;margin-bottom:var(--space-5);color:var(--green-deep)}h1{font-size:var(--f-display);font-weight:var(--w-display);line-height:var(--lh-heading);letter-spacing:var(--tracking);margin:0 0 var(--space-6);color:var(--ink)}.deck{font-size:var(--f-deck);margin:0 0 var(--space-7);line-height:1.6}.meta{font-size:var(--f-meta);color:var(--header-meta);border-top:var(--rule) solid var(--line-strong);padding-top:var(--space-4)}.core{background:var(--green-soft);border-top:var(--rule) solid var(--green-border);border-bottom:var(--rule) solid var(--green-border)}.label{font-size:var(--f-label);letter-spacing:1.8px;margin:0 0 var(--space-3)}.core h2{font-size:var(--f-section);color:var(--core-ink);margin:0 0 var(--space-4);font-weight:var(--w-display);line-height:1.4}.core p{color:var(--core-sub);margin:0}.lead{font-size:var(--f-lead)}section+section{border-top:var(--section-rule) solid var(--line)}h2{font-size:var(--f-section);font-weight:var(--w-display);line-height:1.4;margin:0 0 var(--space-7);color:var(--ink)}h3{font-size:var(--f-subtitle);font-weight:500;margin:0 0 var(--space-2)}p{margin:0 0 var(--space-4)}p:last-child{margin-bottom:0}.number{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:var(--f-number);width:var(--number-size);color:var(--green-deep);margin-right:var(--mark-gap)}.facts{background:var(--fact-bg)}.facts h2{color:var(--fact-title)}.fact{padding:var(--space-4) 0;border-bottom:var(--rule) solid var(--fact-line);color:var(--fact-body)}.fact:last-child{border-bottom:0}.fact strong{display:block;font-weight:500;color:var(--fact-title)}.caption{font-size:var(--f-caption);color:var(--muted);margin-top:var(--space-5)}.thinking{background:var(--thinking-bg)}.thinking h2,.thinking h3{color:var(--thinking-title)}.thinking p{color:var(--thinking-body)}.thinking article+article{border-top:var(--rule) solid var(--thinking-line);padding-top:var(--space-6);margin-top:var(--space-6)}.quote{padding:var(--space-7) var(--space-9);background:var(--quote-bg);border-left:var(--quote-rule) solid var(--emerald)}blockquote{margin:0;color:var(--quote-ink);font-size:var(--f-quote);font-weight:500;line-height:1.6}.quote-by{font-size:var(--f-quote-by);color:var(--quote-source);margin-top:var(--space-4)}.rule{padding:var(--space-5) 0;border-top:var(--rule) solid var(--rule-line)}.rule:first-of-type{border-top:0;padding-top:0}.step{font-size:var(--f-step);font-weight:500}.rule-num{color:var(--rule-num);font-family:ui-monospace,Menlo,monospace;margin-right:var(--space-3)}.rule p{padding-left:var(--block-inset);margin-top:var(--space-2)}.action{background:var(--action-bg);border-left:var(--strong-rule) solid var(--emerald)}.action h2,.action h3{color:var(--action-title)}.action .goal{font-size:var(--f-action);line-height:1.6;font-weight:500}.action p{color:var(--action-body)}.action dl{margin:var(--space-6) 0 0}.action dt{font-size:var(--f-label);color:var(--green-deep);margin-top:var(--space-4);letter-spacing:1px}.action dd{margin:var(--space-1) 0 0}.risk{background:var(--risk-bg);border-left:var(--risk-rule) solid var(--risk-line);font-size:var(--f-risk)}.risk h2{color:var(--risk-title)}.risk p{color:var(--risk-body)}.third{background:var(--night);color:var(--night-body)}.third h2{font-size:var(--f-third);color:var(--canvas)}.third h3{color:var(--emerald);font-size:var(--f-subtitle);margin-top:var(--space-6)}.third .label{color:var(--night-muted)}.third .advice{border-top:var(--rule) solid var(--night-line);padding-top:var(--space-6);margin-top:var(--space-7)}.third .check{padding-left:var(--space-6);border-left:var(--marker-width) solid var(--emerald);margin-top:var(--space-6)}footer{font-size:var(--f-source);color:var(--footer-ink);border-top:var(--rule) solid var(--footer-line);padding-top:var(--space-5);padding-bottom:var(--space-5)}.footnote{font-size:var(--f-source);color:var(--faint);margin-top:var(--space-3)}
+@media(max-width:390px){:root{--f-display:30px;--f-deck:18px;--f-section:23px;--f-quote:21px;--f-body:16px;--tracking:-.7px}main{margin:0;border-left:0;border-right:0}header,section,footer{padding:var(--space-7) var(--space-5)}.quote{padding:var(--space-7) var(--space-5)}}
+@media(min-width:391px) and (max-width:600px){:root{--f-display:35px;--f-section:25px;--f-deck:19px;--f-body:16px}main{margin:var(--space-4);width:auto}header,section,footer{padding:var(--space-7) var(--space-6)}.quote{padding:var(--space-7) var(--space-6)}}
+@media(min-width:601px) and (max-width:900px){:root{--f-display:42px}main{margin:var(--space-7)}header,section,footer{padding-left:var(--space-8);padding-right:var(--space-8)}}
+@media(min-width:1200px){header{padding-top:var(--space-11)}main{margin-top:var(--space-10);margin-bottom:var(--space-12)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">今日复盘 · 认知卡片</div>
+<h1>方向更清楚之后，<br>留下一件做完的事。</h1>
+<p class="deck">对话可以帮助理解自己。下一步，是让一个选择有对象、有结束条件，也有可以回看的证据。</p>
+<div class="meta">2026年12月24日归档 · 主要回顾前一日及零点复盘 · 事实、自述与建议分别保留</div>
+</header>
+<section class="core">
+<div class="label">今日核心判断</div>
+<h2>把想清楚、选定、发布、卖出，分别验收。</h2>
+<p class="lead">配镜这件生活事项已经办成；原定平台操作，本人明确说没做。产品方向有了更多想法，具体选品、真实需求与收入结果仍未确定。</p>
+</section>
+<section class="facts">
+<h2><span class="number">01</span>先看真正发生了什么</h2>
+<div class="fact"><strong>一件生活事项办成了</strong>从AI辅助梳理，到线下试戴、选择和取镜，形成了实际结果。原先模糊而拖延的事，这次有了可做的步骤。</div>
+<div class="fact"><strong>一项业务动作没有发生</strong>原定选一个平台开展操作，最后没有做。讨论长期方向、理解个人喜好有其价值，但不能填进平台操作的完成栏。</div>
+<div class="fact"><strong>一个产品方向还在探索</strong>考虑持续更新、按月订阅，以及自己喜欢的技术能力如何连接需求。尚无具体产品、付费样本或已验证壁垒。</div>
+<p class="caption">未记录客户、报价或成交证据，保持“未记录”。过去的订单回忆、与AI讨论和主观收获，不计为本轮新客户结果。</p>
+</section>
+<section class="thinking">
+<h2><span class="number">02</span>三个值得带走的认识</h2>
+<article><h3>兴趣提供方向，需求提供检验</h3><p>本人重新意识到，喜欢的是通过技术获得一个具体结果的过程。这个线索值得保留；目标人群是否需要、是否愿意付费，仍要另外找证据。喜欢做与有人买，是两个问题。</p></article>
+<article><h3>对象不清，提醒很难起作用</h3><p>本人注意到：不知道什么最重要时，也不知道该让助手触发什么。把提醒变多，未必能替代一个清楚的动作对象。先明确做什么、做完长什么样，再选择合适时机。</p></article>
+<article><h3>生成速度不等于吸收速度</h3><p>AI输出越来越快，自己的消化可能跟不上。本人提出让AI引导自己解释、输出和学习；这是待尝试的方法，不能把“材料更多”直接记成“学得更多”。</p></article>
+</section>
+<div class="quote">
+<blockquote>“答应了就是要做到，<br>答应了就要做到。”</blockquote>
+<p class="quote-by">本人原话。小承诺兑现可以独立记录，也要保留重要动作尚未完成的事实。</p>
+</div>
+<section>
+<h2><span class="number">03</span>从想法走到一个对象</h2>
+<div class="rule"><div class="step"><span class="rule-num">一</span>说清服务谁</div><p>先留一个目标人群和一个具体使用情境。“有钱”“刚需”还不足以替代可观察的问题。</p></div>
+<div class="rule"><div class="step"><span class="rule-num">二</span>写出能提供什么</div><p>选定一个可以描述的产品，核对数据或材料的使用权限。选品记录是这一阶段的成果，发布和收入另行验收。</p></div>
+<div class="rule"><div class="step"><span class="rule-num">三</span>接上前置条件</div><p>一个动作完成，未必意味着最终目标完成。出门、取材料、办成事项，各有自己的条件；短清单可以帮助接住断开的目标链。</p></div>
+<div class="rule"><div class="step"><span class="rule-num">四</span>让证据决定是否扩展</div><p>先留下一次选择或一次实际操作，再判断要不要做更多平台。对话时长、工具额度和文件数量都不能替代真实反馈。</p></div>
+<p class="footnote">本模块为基于本轮记录的AI归纳与建议，尚未经过对照验证，也不是新增执行承诺。</p>
+</section>
+<section class="action">
+<h2><span class="number">04</span>本人明确指定的下一步</h2>
+<p class="goal">与AI讨论，并选定一个虚拟资料产品。</p>
+<dl><dt>前五分钟 · 建议</dt><dd>写下一个人群、一个需求和一个可用来源，先减少选项。</dd><dt>结束条件 · 建议</dt><dd>留下一个被选定的产品：谁需要、提供什么、怎样先检验需求。需求未验证就如实记未知。</dd><dt>验收边界</dt><dd>选定、制作、发布、得到回应和卖出分别记录。用户没有给具体钟点，不虚构硬截止。</dd></dl>
+</section>
+<section class="risk">
+<h2><span class="number">05</span>尚未得到答案的地方</h2>
+<p>持续更新是否足以让用户续费、是否能形成壁垒、目标人群是否付费，仍是问题。不能由同行降价的观察，直接推出整个市场的规律。</p>
+<p>价格受比较对象影响，但某个金额阈值并不普适。商品用途、可靠性与总成本需要具体比较；一次个人选择不是通用购买结论。</p>
+<p>本人对“讨论是否替代行动”有不同表述。保留两种说法，以后续真实结果检验，不据此推断隐藏动机。</p>
+</section>
+<section class="third">
+<div class="label">第三人称审视</div>
+<h2>让理解留下一个可检查的形状。</h2>
+<h3>行为模式与思维习惯</h3><p>他能借助AI把生活难点做完，也能诚实承认业务动作没做。不过，一个想法很快扩成多个方向，原来的结束条件容易消失。</p>
+<h3>最大的 Bug / 问题</h3><p>主要问题是方向更清楚，却还没有具体产品对象。最迫切的是让选品停在一个选择上；长期要把个人改善、兴趣和经营结果各自记账。</p>
+<div class="advice"><h3>给他的建议</h3><p>允许继续讨论，但每次讨论都问：这段话改变了哪个选择？先留下一个能检验的决定，再决定是否扩大投入。</p></div>
+<div class="check"><h3>行动清单 · 建议</h3><p>新方向出现时，写一句它会改变什么选择；没有具体影响就先暂存。此项尚未成为用户承诺。</p></div>
+</section>
+<footer>来源：当日私有正式日省的脱敏提炼 · 私人行程、身份和原始转写未公开 · 视觉参考：白底、近黑文字与少量翡翠绿</footer>
+</main>
+</body>
+</html>
