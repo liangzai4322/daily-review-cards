@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工厂用上 AI，客户买的是什么？</title>
+  <meta name="description" content="一条错过的生产线订单、一堂没上成的滑雪课、一家看似客流不错却关了门的店。沿着三笔生意，看看钱花在哪里、谁愿意付费、还有哪些事没问清。">
+  <!-- 风格来源：99_系统/design-md/claude/DESIGN.md；纯静态、自包含。 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #faf9f5;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --body-strong: #252523;
+      --muted: #6c6a64;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --surface-soft: #f5f0e8;
+      --surface-card: #efe9de;
+      --hairline: #e6dfd8;
+      --surface-dark: #181715;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --display: "Copernicus", "Tiempos Headline", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      --sans: "StyreneB", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font: 17px/1.85 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; }
+    header { padding: 96px 0 48px; border-bottom: 1px solid var(--hairline); }
+    header small { display: block; color: var(--muted); font-size: 13px; }
+    h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 400; }
+    h1 { margin: 24px 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.16; letter-spacing: -0.025em; }
+    header p { margin: 0; font-size: 19px; line-height: 1.8; color: var(--muted); }
+    main { padding-bottom: 64px; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 24px; }
+    h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.3; letter-spacing: -0.015em; }
+    h3 { margin: 32px 0 12px; color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1.5; }
+    p { margin: 0 0 20px; }
+    section > :last-child { margin-bottom: 0; }
+    strong { color: var(--body-strong); font-weight: 600; }
+    .lead { font-size: 19px; color: var(--body-strong); }
+    a { color: var(--primary-active); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--primary-active); outline-offset: 4px; border-radius: 4px; }
+    ul, ol { margin: 20px 0; padding-left: 26px; }
+    li { margin: 10px 0; padding-left: 2px; }
+    li::marker { color: var(--primary); }
+    .toc { margin: 32px 0 0; padding: 24px 32px; background: var(--surface-card); border: 0; border-radius: 12px; }
+    .toc h2, .toc h3 { margin: 0 0 12px; font: 500 16px/1.5 var(--sans); letter-spacing: 0; }
+    .toc ul, .toc ol { margin: 0; }
+    .toc a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration-color: var(--hairline); }
+    blockquote { margin: 32px 0; padding: 24px 28px; border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; background: var(--surface-soft); color: var(--body-strong); }
+    blockquote p:last-child { margin-bottom: 0; }
+    .card, .callout { margin: 24px 0; padding: 32px; background: var(--surface-card); border-radius: 12px; }
+    code { font: 0.88em/1.6 var(--mono); }
+    :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--surface-card); }
+    pre { max-width: 100%; margin: 28px 0; padding: 24px; overflow-x: auto; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark); overflow-wrap: normal; }
+    pre code { font-size: 14px; }
+    table { display: block; width: 100%; max-width: 100%; margin: 28px 0; border-collapse: collapse; overflow-x: auto; font-size: 15px; }
+    th, td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+    th { background: var(--surface-card); color: var(--ink); font-weight: 500; }
+    img, svg, video { max-width: 100%; height: auto; }
+    .source { color: var(--muted); font-size: 13px; }
+    footer { margin-bottom: 32px; padding: 24px 32px; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark-soft); font-size: 13px; line-height: 1.8; }
+    footer a, footer strong, footer .source { color: var(--on-dark); }
+    @media (max-width: 767px) {
+      .page { padding: 0 22px; }
+      header { padding: 48px 0 32px; }
+      h1 { font-size: 36px; line-height: 1.25; }
+      h2 { font-size: 28px; }
+      header p, .lead { font-size: 18px; }
+      section { padding: 36px 0; }
+      .toc, .card, .callout, footer { padding: 24px; }
+      blockquote { padding: 20px; }
+      main { padding-bottom: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <small>聚会 · 学习整理 / 2026 年 12 月 24 日 · 晚场</small>
+      <h1>工厂用上 AI，客户买的是什么？</h1>
+      <p>一条错过的生产线订单、一堂没上成的滑雪课、一家看似客流不错却关了门的店。沿着三笔生意，看看钱花在哪里、谁愿意付费、还有哪些事没问清。</p>
+    </header>
+    <main>
+      <nav class="toc" aria-label="主题目录"><h2>主题目录</h2><ol>
+        <li><a href="#factory">工厂要接更多订单，钱卡在哪里？</a></li>
+        <li><a href="#ski">教练腾出一小时，先拿来做什么？</a></li>
+        <li><a href="#audience">同行挤满直播间，培训就更好卖吗？</a></li>
+        <li><a href="#business">一天来三四十人，店里能留下多少钱？</a></li>
+        <li><a href="#choices">收入下滑时，拿什么和现在比？</a></li>
+        <li><a href="#conversation">把一段说不清的经历，问成一个能回答的问题</a></li>
+      </ol></nav>
+      <section id="factory">
+        <h2>工厂要接更多订单，钱卡在哪里？</h2>
+        <p class="lead">一位做非标自动化产线的经营者说，上周有个约 300 万元的项目，技术上做得了，工厂却接不下。他想找对 AI 感兴趣的投资人谈。聊了几轮，才说清楚钱要花在哪里。</p>
+        <p>按他的说法，新业务从 7 月到 11 月做了约 470 万元营业额，客户不给预付款，工厂要先垫钱。他又提到产能不足，一个月能碰到约 60 个类似机会。这里有三种不同的数字。470 万元是自报的营业额，300 万元是错过的项目金额，60 个是他嘴里的机会数。<strong>三者都没有回答厂里今天还有多少钱可以用。</strong></p>
+        <p>他之所以想到 AI，是因为一次比赛给他带来了关注，也让他接触到一批投资人。他一开始说打算用 AI 重做公司的工作流程，后面又说产能提升很大。现场没有给出改造前后同类项目的工时、交期或验收记录，哪些改动已经见效还说不清。</p>
+        <h3>先分清三个问题，再约下一场谈话</h3>
+        <table><thead><tr><th scope="col">要谈的事</th><th scope="col">谁在买什么</th><th scope="col">还缺哪份证据</th></tr></thead><tbody>
+        <tr><td>接下下一条产线</td><td>客户买一条能验收的生产线</td><td>从备料到回款，每周要垫多少，哪道工序排不开</td></tr>
+        <tr><td>改善厂内效率</td><td>工厂自己使用工具</td><td>同类项目节省了多少人工，返工和等待是否跟着减少</td></tr>
+        <tr><td>对外销售 AI 功能</td><td>其他工厂愿意为某项改进付费</td><td>第二家客户能否复用，愿为哪项结果付款，交付要重做多少</td></tr>
+        </tbody></table>
+        <p>讲者用剪视频来类比。内容公司靠工具省下剪辑时间，客户可能依然只买成片。另一家团队愿意掏钱买剪辑工具，拿回去也能用，这才多出一门可以单独讨论的生意。讲者举的千人公司省下九百人是夸张的假设，现场没有展示这样的企业数据。</p>
+        <p>经营者又问，如果在卖出的产线上装一个本地模型呢？这个追问很有用。客户可能愿意为更少的停机、更快的换线或更稳定的交付付钱。模型只是实现方式之一。要看买方会把哪一项写进验收单，以及换一家工厂后还剩多少工作可以直接沿用。这里列的是可问客户的问题，直播没有提供试用或采购结果。</p>
+        <blockquote><p><strong>回到那笔错过的订单。</strong>假设明天客户先付款，厂里就能按时交货吗？如果还得等工程师或设备，先查排期。如果能交，再把采购、人工、验收和回款排到同一张日历上。两种回答，会把下一次谈话带向不同的人。</p></blockquote>
+        <p>这也解释了现场双方为什么一直没有说到一起。提问者希望现有公司接得下更多订单，回答者一直在找能卖给第二家公司的软件。前一个目标本身就值得算清楚。单凭这场对话，还判断不了企业能否拿到融资。</p>
+      </section>
+      <section id="ski">
+        <h2>教练腾出一小时，先拿来做什么？</h2>
+        <p class="lead">一位在海外雪场接单的教练，除了上课，还在帮客人安排接机、酒店和整段行程。他的问题是，下一步还能加什么服务？讲者却问他，每天究竟花了多久研究客人如何找到自己。</p>
+        <p>这位教练已经尝试用多个账号找客户，也确认短视频平台是客源之一。讲者讲了自己的购买经历。他先上网找教练，谈过一天约一万元的服务，预付约三万元，行程后来因证件问题没走成。这个例子里，<strong>搜索、预订、到场、完成教学分属四个时点</strong>。一张订金截图回答不了这堂课最后挣了多少。</p>
+        <p>讲者先描述了一家机构能怎么做，设想用上百个账号覆盖目的地搜索，再签约一批教练分担授课。回到眼前这个人，他把建议缩到两三个精品账号。前后两种规模对应不同的人手。讨论中从约两万粉丝说到二十万、五十万，再到百万粉丝时可能有广告合作，都是情景推演，没有一条经过验证的粉丝收入换算表。</p>
+        <h3>像练刻滑一样练内容</h3>
+        <p>教练追问怎么学做流量。讲者反问他，当初是怎样学会刻滑的。把这句反问落到一周的工作里，可以这样练。</p>
+        <ol>
+        <li><strong>选一个真实问题。</strong>翻出最近一次问课的对话。客人先问雪场怎么选、几天能学到什么，还是一家人能不能一起上课？一次拍清一个问题。</li>
+        <li><strong>留下本人最有价值的一段。</strong>同样是转弯不稳，教练能从动作里看出什么，下一趟会让学员改哪里？用有授权的示范讲清楚判断依据。</li>
+        <li><strong>把剪辑和接待单独计时。</strong>先交出去一小段重复工作，记录节省时间和返工时间。讲者举的两名剪辑、一名销售只是设想，业务量能否养起团队还得另算。</li>
+        <li><strong>追到上完课。</strong>记录哪条内容带来了有日期、有地点的询问，几人付订金，几人如约到场，取消后如何处理。再看腾出的时间投向哪里最值。</li>
+        </ol>
+        <p>如果教练的课表还空着，目的地搜索和教学示范可能更有价值。如果旺季早就约满，客户排不上课，找可靠的合作教练、安排替班和统一服务标准就更急。接机和订房也可以单独算，看客人是否愿意为省事付费，以及一单要吃掉多少沟通时间。</p>
+        <p>讲者用很高的比例强调客源，还推测远途滑雪的复购有限。现场没有复购记录。把几个雪季的老客、转介绍和首次搜索分开，才能知道这位教练究竟多依赖新流量。</p>
+      </section>
+      <section id="audience">
+        <h2>同行挤满直播间，培训就更好卖吗？</h2>
+        <p class="lead">一位做纹发服务的经营者试过两条路，给顾客做服务，也教同行技术。她发现，试播时爱听培训和创业话题的人很多，进来的大多是同行。眼前最容易犯的错，就是顺手把这批观众算成学员。</p>
+        <p>她说，自己的方法能把整头操作缩短到约三小时。这是提供者对工艺的描述。顾客要知道效果如何、需要多少时间、后续服务怎么安排。学员则要知道能否学会、练习怎么反馈、独立操作要满足哪些条件。即使演示的是同一项技术，双方关心的也有差别。</p>
+        <p>讲者起初建议两边都试，哪边赚得多就往哪边加投入。听到她已经试过，又追问现有内容和触达的人够不够。假如两场选题都围着创业打转，即便同行占满评论区，也很难据此判断消费端的需求。</p>
+        <h3>两种受众，各自走完一次购买过程</h3>
+        <ul>
+        <li><strong>顾客场。</strong>用一条内容讲清服务对象、流程和边界，记录问价、预约、到店、实际付费和后续服务工时。</li>
+        <li><strong>同行场。</strong>讲一个真实教学难点，写清练习和反馈范围，分开数围观、索取课程说明、报名、完成学习和退费。</li>
+        <li><strong>比较时。</strong>尽量使用相近的发布时段和制作投入。把两边实际收到的钱扣掉退款、获客和直接交付成本，再对照占用本人多少小时。</li>
+        <li><strong>先查谁看到了。</strong>如果顾客场触达的仍然全是同行，这一轮先记作没有接触到足够的目标顾客。还缺一次能回答问题的测试。</li>
+        </ul>
+        <p>邻近的一段连麦提供了反例。有人先交了代理费，开口问行业还能不能做，随后说管理费用高，最后才提到有客户因效果不及预期而提出退款。此时最有用的一份材料，是把售前承诺、实际交付和退款理由放到同一张单子上。代理费交了多久、方向听起来多热门都解释不了这几笔退款。</p>
+        <p>另一家做垂直知识服务的团队自述回报不错，却担心宣传和交付有落差，提到在多个环节加说明。可以拿一位客户的购买过程回看，找出他在哪一句话上形成了期待，交付时又拿到了什么。讲者提到的十万垂直粉丝，也只能当作他对受众规模的设想。</p>
+      </section>
+      <section id="business">
+        <h2>一天来三四十人，店里能留下多少钱？</h2>
+        <p class="lead">一位想在商场开按摩店的连线者，举了一家已经关门的店。按她的观察，那里一天大概接待三四十人，最低一笔消费约 200 元。她想知道，自己能不能开一家。</p>
+        <p>暂且假设三四十人都按 200 元实付，乘出来是每天 6,000 到 8,000 元。这里用的是同一价格做演算。原话只给了估计人数和最低消费，没有实际均价、工作日客流、折扣和结算数据。连这家店的日流水都还不能确定，更别说它为什么关门。</p>
+        <p>讲者让她先看同期有多少店新开、多少店关门，再去了解实际经营。他提到有人要在行业里干两三年才摸到门槛，也谈到五年甚至十年的经验。这些年数表达的是他对学习成本的看法。真正要补的，是一次排班、一次空场、一次客户返工会怎样改变当天的账。</p>
+        <h3>从一天的营业额往下追</h3>
+        <ol>
+        <li>选同商圈、相近面积和价位的门店，分工作日与周末看实际付费人数。把开业促销和常态经营分开。</li>
+        <li>按项目列出顾客实付、技师提成、耗材和平台费用。再写清一间房、一名技师一天能接几单，哪些时段经常空着。</li>
+        <li>把每月租金、固定工资和其他固定支出摊回实际营业日。算出一天要完成多少单才能覆盖支出，再与排班上限对照。</li>
+        <li>回看关店样本，分别问店主是否还在一线、客人主要找谁、成本从什么时候变了。开关店总数本身解释不了某一家店。</li>
+        </ol>
+        <p>最后一位美发经营者给出了一个值得追问的线索。他说自己亲自做时客人很多，后来几家店都关了，又提到人工越来越贵。缺了每家店的排班、工资和老客去向，暂时无法把关店归因于人工。可以先比老板在店和不在店时，预约量、回头客和每小时能留下的钱各差多少。</p>
+        <p>这与讲者后来举的扩店例子接得上。假设一家店一年能挣两千万元，想做到三千万元，可以挖单店潜力，也可以再开一家。数字是为了说明两条路。若第一家靠老板本人从早忙到晚，第二家首先要解决谁能替他把服务做好。十家变二十家、三十家，还要再看管理和资金能否跟上。</p>
+        <blockquote><p>同一个人还想试一对一咨询。试录一段回答，可以听出自己能否问清问题、说明边界、提出有用的下一步。签下一间长期铺面之前，很难用同样低的代价知道排班和客流能否撑起房租。</p></blockquote>
+      </section>
+      <section id="choices">
+        <h2>收入下滑时，拿什么和现在比？</h2>
+        <p class="lead">一位在平台做电商的管理者担心三年后的去留。讲者给了一个很具体的例子，去年挣一百万元，今年只剩二十万元。这个落差足以让人重新算账，可拿什么和这二十万元比较？</p>
+        <p>讲者回忆，自己做了多年电商，后来有了内容平台，才看见一条可以走的新路。另一家公司开出明确条件，或熟悉的伙伴拿出能一起做的订单，才有了比较对象。他把这种做法叫作“骑驴找马”。一百万和二十万是现场设数，连线者没有披露这样的收入变化。</p>
+        <p>到后半场，讲者又说行业有周期，环境变差时只靠个人加码会很吃力。把两段放在一起，比较稳妥的读法是，保留仍能带来收入的工作，同时主动找下一条路的证据。如果手上业务已持续消耗现金，就要单独算还能维持多久。不能把等待机会变成无限期承担损失。</p>
+        <h3>同样叫换方向，三个人缺的材料不同</h3>
+        <ul>
+        <li><strong>换城市做合伙人。</strong>一位专业服务从业者收到五五分成的邀请。他还要问清楚分的是收入还是扣费后的结余，谁带来客户，谁付团队和场地的钱，多久结一次。头衔和比例都不能直接拿来跟现在的到手收入比。</li>
+        <li><strong>暂停工作去进修。</strong>一位培训从业者担心未来收入中断，提到可能要投入四年。先找目标岗位，看学历究竟改变哪项准入条件，再比较继续做现有业务、边做边学和全职进修各会放弃什么。直播中关于学历的断言不能替每个职业下结论。</li>
+        <li><strong>从一个杯子找新品。</strong>有人看到进口切子玻璃杯报价几千甚至上万元，国产同类只要几百元。两种报价之间还隔着材质、工艺、品牌、渠道和买家的偏好。先查已有卖家和实际购买场景，再看自己的样品能不能带来询单和付款。</li>
+        </ul>
+        <p>选杯子和选车的两段问答，问的其实是同一个问题。有人在意品牌给人的观感，讲者作为车主更关心日常乘坐体验。换成卖家的视角，先弄清客户是买来送礼、收藏，还是天天用，再决定展示工艺出处、握持手感，还是清洗便利。这里的使用场景是整理时补的例子，现场没有做买家调查。</p>
+        <p>渠道也会变。一位做金银加工的店主说，三个月前有效的内容做法现在不灵了。讲者没有给出具体原因。回看同类作品时，可以沿着曝光、咨询、报价和接单依次找下降的位置。仅凭一段主观感受，还分不清平台变化、内容老化和需求变化。</p>
+      </section>
+      <section id="conversation">
+        <h2>把一段说不清的经历，问成一个能回答的问题</h2>
+        <p class="lead">开场有人想做跨境物流，理由是当地有人脉、做这条线的人少。讲者只去过当地一次，直接说自己答不了。他想先看到一位做过这条线路的人，当初投了多少钱，生意怎么做成，最难过的是哪一关。</p>
+        <p>类似的边界出现了好几次。面对一项专业行业的费用处理问题，讲者承认自己没有经验。面对一家小团队听到的上市计划，他也没有替对方做决定。连线者自己查到的融资阶段与口头消息并不一致，还担心公司需要周转资金。传闻没有解决这些疑问。</p>
+        <p>有一段沟通尤其能说明先听完整的价值。一位连线者起初说自己得罪了合作对象，讲者顺着这个前提谈怎么道歉、怎么挽回多年交情。到最后，他才说明只是说了自己的糗事，觉得丢脸。对方是否受到冒犯，从头到尾都没有得到确认。</p>
+        <h3>下次咨询，可以按这个顺序说</h3>
+        <ol>
+        <li><strong>先讲一件发生过的事。</strong>交代谁来买、买什么、进行到哪一步。把自己的感受和对方实际说过的话分开。</li>
+        <li><strong>给出能核对的数。</strong>说清时间段、计量单位，区分报价、签约、验收和收款。只知道其中一项，就把其余项留空。</li>
+        <li><strong>说清已经试过什么。</strong>尝试过两类客户，就分别说明怎样接触到他们、收到什么反馈。别把同一批围观的人算两遍。</li>
+        <li><strong>留一个会改变决定的问题。</strong>回答之后，你会改排班、改选题、补一份证据，还是暂缓扩张？如果几种回答都不会改变动作，问题还可以再缩小。</li>
+        </ol>
+        <div class="callout"><strong>用开场的物流问题试一次</strong><p>我能联系到目的地的合作方，这次还没带来完整的成交记录。现在想先核对一条具体线路。能不能拿一票已经交付的同类货，讲讲从询价到签收有哪些成本，哪一段最容易延误，客户什么时候付款？</p><small>按现场信息改写的提问示例，未披露的条件需要向当事人确认。</small></div>
+        <p>讲者一面强调让别人把话说完，一面也承认直播间观众流失时自己会打断连线。这个细节值得保留。主持人需要照顾现场节奏，经营者需要查清自己的事实。离开直播间后，把当时没说完的那几项补上，往往才知道下一步该找谁。</p>
+        <p>再回到工厂。找生产负责人，问哪道工序排不开。找客户，问愿意为什么结果验收付款。找另一家工厂，问它愿不愿意花钱用同一个工具。三次谈话都有可能让最初的计划改变。</p>
+      </section>
+    </main>
+    <footer>据 2026 年 12 月 24 日晚经营答疑直播整理，转写时长 2 小时 45 分 59 秒。案例已匿名，比较方法、演算和追问示例为整理者归纳 · 本页为来源观点的整理，未核实数据保留不确定性。</footer>
+  </div>
+</body>
+</html>
