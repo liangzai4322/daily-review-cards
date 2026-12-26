@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>认知卡片 · 先让问题可定位</title>
+<style>
+:root{--canvas:#eeefe9;--paper:#fcfcfa;--ink:#23251d;--body:#4d4f46;--muted:#6c6e63;--line:#bfc1b7;--soft:#e5e7e0;--yellow:#f7a501;--blue:#2c84e0;--blue-bg:#dceaf6;--red:#cd4239;--red-bg:#f7d6d3;--green:#2c8c66;--green-bg:#d9eddf;--purple:#7c44a6;--purple-bg:#e7d8ee;--white:#fff;--black:#33342d;--ash:#9b9c92;--stone:#b6b7af;--f-title:48px;--f-deck:23px;--f-body:17px;--f-small:13px;--f-head:26px;--f-quote:28px;--w-heavy:800;--w-bold:700;--lh-body:1.8;--lh-title:1.2;--tracking:-1px;--page:52px;--section:42px;--paragraph:16px;--inset:24px;--gap:12px;--tiny:6px;--rule:1px;--accent:6px;--marker:36px;--max:850px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--body);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:var(--f-body);line-height:var(--lh-body)}main{max-width:var(--max);margin:40px auto;padding:var(--page);background:var(--paper);border:var(--rule) solid var(--line)}header{padding-bottom:var(--inset);border-bottom:3px solid var(--ink)}.eyebrow{color:var(--muted);font-size:var(--f-small);letter-spacing:2px}.date{color:var(--black);font-weight:var(--w-bold)}h1{font-size:var(--f-title);font-weight:var(--w-heavy);color:var(--ink);line-height:var(--lh-title);letter-spacing:var(--tracking);margin:var(--inset) 0}.deck{font-size:var(--f-deck);color:var(--ink);margin-bottom:0}.lead{margin-top:var(--section);padding:var(--inset);background:var(--yellow);color:var(--ink);border-left:var(--accent) solid var(--ink)}.lead strong{font-size:var(--f-head);display:block}.lead p{margin:var(--gap) 0 0}section{margin-top:var(--section)}h2{font-size:var(--f-head);color:var(--ink);line-height:1.4;margin:0 0 var(--paragraph)}.number{font-size:15px;font-weight:var(--w-bold);width:var(--marker);height:var(--marker);line-height:var(--marker);text-align:center;display:inline-block;margin-right:var(--gap);background:var(--ink);color:var(--white)}h3{font-size:20px;color:var(--black);margin:var(--inset) 0 var(--tiny)}p{margin:0 0 var(--paragraph)}.argument{border-left:3px solid var(--blue);padding-left:var(--inset)}.example{background:var(--blue-bg);padding:var(--inset);color:var(--ink)}.example small{color:var(--muted);font-size:var(--f-small)}.fact{font-weight:var(--w-bold);color:var(--black)}.caption{font-size:14px;color:var(--muted)}blockquote{font-size:var(--f-quote);line-height:1.6;color:var(--ink);margin:var(--section) 0;padding:var(--inset) 0;border-top:var(--rule) solid var(--line);border-bottom:var(--rule) solid var(--line)}.method{background:var(--green-bg);padding:var(--inset);border-top:3px solid var(--green)}.method h3{margin-top:0}.step{padding:var(--gap) 0;border-bottom:var(--rule) solid var(--stone)}.step:last-child{border:0}.step b{color:var(--green);margin-right:var(--gap)}.action{background:var(--soft);padding:var(--inset)}.action strong{color:var(--ink);font-size:21px}.status{color:var(--purple);background:var(--purple-bg);padding:var(--tiny) var(--gap);font-size:14px;display:inline-block;margin-bottom:var(--gap)}.risk{background:var(--red-bg);border-left:4px solid var(--red);padding:var(--inset)}.risk h3{margin-top:0;color:var(--red)}.risk p{margin-bottom:0}.closing{color:var(--ink);font-size:22px;font-weight:var(--w-bold)}footer{margin-top:var(--section);padding-top:var(--inset);border-top:var(--rule) solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:390px){main{margin:0;padding:22px;border-left:0;border-right:0}h1{font-size:34px}.deck{font-size:20px}h2{font-size:23px}blockquote{font-size:23px}.lead,.method,.action,.example,.risk{padding:18px}}
+@media(min-width:391px) and (max-width:600px){main{margin:16px 12px;padding:28px}h1{font-size:38px}.deck{font-size:21px}}
+@media(min-width:601px) and (max-width:900px){main{margin:28px 24px;padding:38px}h1{font-size:44px}}
+@media(min-width:1100px){main{margin:56px auto;padding:60px}h1{font-size:52px}section{margin-top:48px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">日省认知卡片 · <span class="date">2026年12月26日</span></div><h1>先让问题可定位，<br>再判断怎么修。</h1><p class="deck">客户增多后，反复猜修的成本开始显现。</p></header>
+<div class="lead"><strong>先补日志，是本轮选出的第一步。</strong><p>原有流程能承接一部分工作，却仍然不够。每次出错就叫人工智能修一次，如果定位信息没有增加，下一次仍可能从猜测开始。</p></div>
+<section><h2><span class="number">01</span>需求出现，承接仍需验证</h2><div class="argument"><p>本人描述客户明显增多，许多时间花在眼前承接上，也想到部分工作也许可以定向交给指定的人。</p><p class="fact">有需求、流程可用、稳定承接、减少人工，各需要各自的证据。</p></div><div class="example"><p>“已经开始试行”只说明有人开始尝试。本轮没有完整说明方案、参与者和试行结果。</p><small>本人对系统的感受，不能替代单个失败案例与结果回读。</small></div></section>
+<section><h2><span class="number">02</span>忙碌需要留下可复用的结果</h2><p>本人不满意一直埋头处理事务、却没有时间修缮流程的状态。他说赚钱并非唯一目的，开始考虑把一部分精力用于解决反复出现的承接问题。</p><p class="caption">这是本轮表达的取向；尚无经营方式已改变或人工投入已下降的证据。</p></section>
+<blockquote>“那基于日志来改脚本。”</blockquote>
+<section class="method"><h3>把一次问题走完整</h3><div class="step"><b>一</b>固定触发步骤与现有日志。</div><div class="step"><b>二</b>指出缺少哪些定位信息。</div><div class="step"><b>三</b>形成根因假设，再做相应修改。</div><div class="step"><b>四</b>用同一案例核对修复前后结果。</div><p class="caption">对本人思路的复盘整理；尚无实施与验收回执。</p></section>
+<section><h2><span class="number">03</span>已知负担，可以提前准备</h2><p>本人从次日需要早起想到：可以提前安排休息，比较不同的准备策略，再选适合自己的方案。</p><p>预见负担是一条个人经验；这轮没有证据证明准备已经完成，也不把备选休息方式写成医学结论。</p></section>
+<section class="action"><div class="status">下一步 · 尚待实施</div><p><strong>围绕一次真实承接问题升级日志。</strong></p><p>本人给出的条件是“如果明天发生同样的情况”。没有明确钟点，也没有已经修改脚本的结果。</p></section>
+<section class="risk"><h3>保留未确定的部分</h3><p>面板要发送什么、发送给谁、保留哪些校验，以及“放宽”什么，原话都未说清。先说不校验、随后又说校验也可以，不能截取前半句当作最终决定。</p></section>
+<section><p class="closing">可定位 → 可验证 → 再判断是否值得扩大。</p><p class="caption">客户来询、发布、报价、成交与反馈分别记账；没有记录的指标保留未知。</p></section>
+<footer>来源：12月26日正式日省，回顾12月25日个人复盘。公开版本仅保留去敏认知摘要。视觉参考：PostHog 的浅色纸面、橄榄灰文字与黄橙强调色。</footer>
+</main>
+</body>
+</html>
