@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一条视频带来了客人，下一条拍什么？</title>
+  <meta name="description" content="一家餐饮店靠一条讲述困境的视频迎来客人。沿着这次到店，看看怎样查复购、比较新旧门店、把账号交给同事，算清暂停接单后还要付的钱。">
+  <!-- 风格来源：99_系统/design-md/claude/DESIGN.md；纯静态、自包含。 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #faf9f5;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --body-strong: #252523;
+      --muted: #6c6a64;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --surface-soft: #f5f0e8;
+      --surface-card: #efe9de;
+      --hairline: #e6dfd8;
+      --surface-dark: #181715;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --display: "Copernicus", "Tiempos Headline", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      --sans: "StyreneB", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font: 17px/1.85 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; }
+    header { padding: 96px 0 48px; border-bottom: 1px solid var(--hairline); }
+    header small { display: block; color: var(--muted); font-size: 13px; }
+    h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 400; }
+    h1 { margin: 24px 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.16; letter-spacing: -0.025em; }
+    header p { margin: 0; font-size: 19px; line-height: 1.8; color: var(--muted); }
+    main { padding-bottom: 64px; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 24px; }
+    h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.3; letter-spacing: -0.015em; }
+    h3 { margin: 32px 0 12px; color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1.5; }
+    p { margin: 0 0 20px; }
+    section > :last-child { margin-bottom: 0; }
+    strong { color: var(--body-strong); font-weight: 600; }
+    .lead { font-size: 19px; color: var(--body-strong); }
+    a { color: var(--primary-active); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--primary-active); outline-offset: 4px; border-radius: 4px; }
+    ul, ol { margin: 20px 0; padding-left: 26px; }
+    li { margin: 10px 0; padding-left: 2px; }
+    li::marker { color: var(--primary); }
+    .toc { margin: 32px 0 0; padding: 24px 32px; background: var(--surface-card); border: 0; border-radius: 12px; }
+    .toc h2, .toc h3 { margin: 0 0 12px; font: 500 16px/1.5 var(--sans); letter-spacing: 0; }
+    .toc ul, .toc ol { margin: 0; }
+    .toc a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration-color: var(--hairline); }
+    blockquote { margin: 32px 0; padding: 24px 28px; border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; background: var(--surface-soft); color: var(--body-strong); }
+    blockquote p:last-child { margin-bottom: 0; }
+    .card, .callout { margin: 24px 0; padding: 32px; background: var(--surface-card); border-radius: 12px; }
+    code { font: 0.88em/1.6 var(--mono); }
+    :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--surface-card); }
+    pre { max-width: 100%; margin: 28px 0; padding: 24px; overflow-x: auto; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark); overflow-wrap: normal; }
+    pre code { font-size: 14px; }
+    table { display: block; width: 100%; max-width: 100%; margin: 28px 0; border-collapse: collapse; overflow-x: auto; font-size: 15px; }
+    th, td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+    th { background: var(--surface-card); color: var(--ink); font-weight: 500; }
+    img, svg, video { max-width: 100%; height: auto; }
+    .source { color: var(--muted); font-size: 13px; }
+    footer { margin-bottom: 32px; padding: 24px 32px; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark-soft); font-size: 13px; line-height: 1.8; }
+    footer a, footer strong, footer .source { color: var(--on-dark); }
+    @media (max-width: 767px) {
+      .page { padding: 0 22px; }
+      header { padding: 48px 0 32px; }
+      h1 { font-size: 36px; line-height: 1.25; }
+      h2 { font-size: 28px; }
+      header p, .lead { font-size: 18px; }
+      section { padding: 36px 0; }
+      .toc, .card, .callout, footer { padding: 24px; }
+      blockquote { padding: 20px; }
+      main { padding-bottom: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <small>聚会 · 学习整理 / 2026 年 12 月 25 日</small>
+      <h1>一条视频带来了客人，下一条拍什么？</h1>
+      <p>一家餐饮店靠一条讲述困境的视频迎来客人。沿着这次到店，看看怎样查复购、比较新旧门店、把账号交给同事，算清暂停接单后还要付的钱。</p>
+    </header>
+    <main><nav class="toc" aria-label="主题目录"><h2>主题目录</h2><ol><li><a href="#return">客人来过一次，什么能让他再来？</a></li><li><a href="#switch">老店已回本，新店为什么慢？</a></li><li><a href="#timing">早年开网店的经验，今天还能用多少？</a></li><li><a href="#handover">已经培养过两个人，下一位怎么选？</a></li><li><a href="#cash">暂停接单后，还有哪些钱要付？</a></li><li><a href="#questions">怎样把一次连麦变成有用的请教？</a></li></ol></nav><section id="return">
+<h2>客人来过一次，什么能让他再来？</h2>
+<p class="lead">一家餐饮店拍了条讲自己难处的视频，真有一批客人来了。店主随即遇到一个更难的问题，明天拍什么？</p>
+<p>讲者打了个比方。房子租下来了，装修也做好了，开门那天才开始想卖什么。视频已经替店铺打开了门，可客人看到的是店主的处境。第二次路过时，他靠什么想起这家店？一次帮忙和一顿值得专程来吃的饭，给下一条视频出的题很不一样。</p>
+<p>这位店主只说来过一批客人，没报到店数、点单金额和回头客情况。讲者建议找同类账号，看它们后来靠什么获得收入。这里最值得细看的，恰好是那些播放量回落之后仍在更新的作品。它们把注意力引向哪道菜、哪种用餐场景，观众接下来能做什么？外人看得到菜单和订座入口，实际成交仍要从店里的单据找。</p>
+<h3>把下一条拍成一个能查账的问题</h3>
+<p>下面是整理者设计的试拍例子。假设店里确实接待附近的午餐客，下一条可以跟拍一桌两人午餐，从进店、点菜、上齐到结账。用当天实际价格和时间回答一个问题，附近上班的人中午来吃，能否赶回去上班？</p>
+<ol>
+<li><strong>回看第一批客人。</strong>从收银记录找到那几天的订单，再问当班店员，客人主动提到的是视频、菜品还是离得近。无法确认的保留为未知。</li>
+<li><strong>拍一件能兑现的事。</strong>镜头里给出菜量、价格和当次等待时间。一次出餐用了多久，只能说明那一桌的情况。</li>
+<li><strong>给一个清楚的入口。</strong>想接到店客，就把地址和供应时段说清楚。希望接预订，就让店员知道视频里展示了哪份餐。</li>
+<li><strong>追到第二次选择。</strong>分开记问路、到店、实际点单和再次消费。店里辨认不了回头客时，先保留到店和实收两列，别估一个复购率。</li>
+</ol>
+<blockquote><p>如果删掉店主遇到的困难，观众还会为了哪一顿饭来？把那个理由拍出来。</p></blockquote>
+</section>
+<section id="switch">
+<h2>老店已回本，新店为什么慢？</h2>
+<p>一位经营婚宴场地的人先说回本很慢。讲者立刻看淡这类生意，对方却补了一句，先前和朋友做的店已经收回投入，后来开的店还没有。<strong>同一个人手里就有一组新旧对照。</strong>如果把两家店合成一句“这个行业不行了”，最有价值的线索反而丢了。</p>
+<p>新店也许刚经历开业淡季，也许要用更多订单才能摊回装修支出，也可能有订单却迟迟收不到尾款。这些都是待查的解释。两家店开了多久、各自投了多少、接了几场，连麦里都没说。旧店收回投入，并不能说明新店也会按相同速度回本。</p>
+<p>另一个提问来自做家庭情感内容的带货团队。团队从原公司出来后，依旧面向中老年观众，在视频号上有一点收益，又在考虑转向亲子内容。讲者反复追问现有业务做得如何。对这支团队来说，换受众会同时改变选题、购买者和选品，原来的经验究竟有几项带得过去？</p>
+<h3>整理者的对照表</h3>
+<table><thead><tr><th scope="col">要比较的事</th><th scope="col">让两边可比</th><th scope="col">能缩小哪一段疑问</th></tr></thead>
+<tbody>
+<tr><td>开业多久</td><td>按开业后相同月数排开，标出旺季和淡季</td><td>新店只是经营时间短，还是同期订场也少</td></tr>
+<tr><td>一场能留下多少</td><td>分列实收、直接支出、固定开支和初期投入</td><td>问题出在场次、单场贡献，还是起步投入</td></tr>
+<tr><td>钱何时到账</td><td>按同一场宴席核订金、尾款、退订和实际举办日</td><td>已订、已办和已结清分别有多少</td></tr>
+<tr><td>内容换了谁</td><td>拿相近工作量的样片，追踪询单、实际购买和退货</td><td>熟悉的拍法在新受众中还能不能带来订单</td></tr>
+</tbody></table>
+<p>如果老店也在相同月份同步下滑，值得追问当地需求和竞争变化。如果只有新店落后，就优先查选址、开业投入和接单环节。直播没有给出足以裁定哪种解释成立的数据。</p>
+</section>
+<section id="timing">
+<h2>早年开网店的经验，今天还能用多少？</h2>
+<p>讲者回忆，自己在 2003 年前后接触早期电商，印象最深的是商品上架后就有人买。他用今天的竞争强度为 100、早年不到 10 来形容反差。这个比方讲的是他的体感，没有一套跨年份统计支持，也无法据此算出今天做生意难了几倍。</p>
+<p>这段回忆给前面的转型讨论补上了一个条件。讲者一边强调经营者要把业务做深，一边承认自己赶上了竞争较弱的阶段。两件事可以同时成立。<strong>把一次成功带到新项目之前，先弄清当时哪一步由市场替你完成了。</strong>如果过去只要上架就有人看，今天最先要验证的可能恰好是怎样让目标客户看到。</p>
+<p>一位给小企业主做个人账号辅导的服务者，现有项目成效有限，接连提到短剧和文化内容数字化。讲者认为短剧的制作难度更高。现场没有交代老项目承诺的成果，也没拿出新方向的样片和买家反馈。仅凭这段对话，既不能给几个方向排名，也无法把原项目的困难全归给个人能力。</p>
+<ul>
+<li><strong>复盘旧项目。</strong>先说清客户买的是账号定位、按期出片，还是新增咨询。交付了视频与客户拿到生意，是两种验收结果。</li>
+<li><strong>核对过去的优势。</strong>把早期自然曝光、熟客介绍、团队执行和货源条件分列。哪项仍然能用，哪项需要重新付费取得？</li>
+<li><strong>试一次新工序。</strong>若想做短剧，整理者建议先用一段样片记策划、拍摄、修改花去的时间，再找具体买家确认愿意为何种成品付费。</li>
+<li><strong>找相近起点。</strong>比较近期起步、团队规模相近的同行，也看做了几次就停下的样本。少数头部账号的收入，回答不了普通团队第一单从哪里来。</li>
+</ul>
+<p>讲者还用行业出现是否超过五年来划分机会窗口。这个年限属于个人经验。遇到新工具或平台时，更有用的追问是，它到底省了谁的哪一步，省下来的时间能否换成客户看得见的结果。</p>
+</section>
+<section id="handover">
+<h2>已经培养过两个人，下一位怎么选？</h2>
+<p>一位同时做供应链和内容教学的经营者说，其他业务有人分担，账号这边仍然样样要自己做。她的问题很具体，自己带新人，还是请一个有经验的人接手？讲者倾向于尽快找人分担，两种做法都可以。</p>
+<p>临近连麦结束，她才说出最重要的经历，自己已经培养过两个人，也安排过课程，回来以后依然无法独立承担工作。对话到这里中断了。此前到底教了什么、交给他们哪一步、为什么又回到本人手里，都没来得及说清楚。</p>
+<p>如果经营者最缺的是时间，招聘结果就应该用<strong>她能稳定腾出多少时间，同时保住哪些成果</strong>来衡量。下面是一种试交接的做法。先找一条过去被她亲自改回来的视频，把初稿和定稿并排看，圈出哪一次修改离不开她。</p>
+<ol>
+<li><strong>如果卡在事实，</strong>把产品规格、适用对象和不能承诺的内容做成当次资料，看看接手人能否据此修正。</li>
+<li><strong>如果卡在选题，</strong>给出一条真实客户问题，请对方说清要拍给谁看，回答到哪一步就够。再比较双方选题理由。</li>
+<li><strong>如果卡在成片，</strong>用同一份素材试交一次，记录改动轮数、遗漏和本人复核分钟数。上了多少课不能替代这一步。</li>
+<li><strong>如果卡在决策，</strong>列清哪些内容可独立发布，哪些涉及报价、特殊承诺或异常订单，需要负责人判断。</li>
+</ol>
+<div class="callout"><p>试交接时，把过去本人完成这项工作的时间，减去现在交代任务、解答问题、复核和返工的时间。若总用时没降，先找反复退回的那一步，再决定补训练、改分工，还是找有相应经验的人。</p></div>
+</section>
+<section id="cash">
+<h2>暂停接单后，还有哪些钱要付？</h2>
+<p>谈到企业规模时，讲者提到两个自己的数字。业务高峰时，单月工资支出曾到约 1,500 万元。另一次暂停业务的一年里，他称累计退款约 7,000 万元。前一个是高峰月份的一项开支，后一个是另一段时间累计退给客户的款项。两者的期间、性质都不同，不能相加推算年度亏损。</p>
+<p>这段经历让“为什么有销售额还会缺钱”变得具体。接到订单当天，客户的钱可能已经进来，服务还有几个月才做完。新增订单骤减，过去的客户依然可能来申请退款，团队也还要完成剩下的服务。<strong>想知道暂停接单能撑多久，先把旧订单逐笔排到接下来的日历上。</strong></p>
+<p>连麦中还有一个更小的场景。有人已经添了几台设备，靠按次结算的工作获得收入，问这个行业有没有前途。讲者让他先看今天有没有挣到钱。把观察期拉长一点，会多出一个问题，今天的结算能否覆盖设备闲置、维护和自己付出的工时？一次结款与收回设备投入，分别需要记录。</p>
+<h3>整理者给出的停单演练</h3>
+<ul>
+<li><strong>先核实收。</strong>用订单号对齐客户付款、平台结算和实际到账。账面交易额里仍在等待结算的部分另列。</li>
+<li><strong>再核未交付。</strong>对已经收钱的服务，逐笔写下剩余次数、需要谁来做、预计何时做完。遇到退订，另记已退金额和日期。</li>
+<li><strong>把支出放回日期。</strong>按周排出工资、供应商款和确定要退的款。对同一订单的继续交付和全额退款，分别演算，避免重复扣减。</li>
+<li><strong>看最早出现缺口的那周。</strong>先假设没有新订单，再换成结算推迟的情形。两种情况下，哪一笔支出最先需要重新安排？</li>
+</ul>
+<p>讲者倾向于保留现金，也提到面对不熟悉的地区和业务时，他无法给出可靠判断。这里能复用的是对照实际收付日期的办法。直播没有提供完整账目，无法还原企业的可用余额。</p>
+<p>另一位做生鲜直播的经营者，一年集中工作三四个月。若只拿全年口述收入和另一项资产的总值比较，很容易忽略哪几个月有钱进来、哪些月份留有时间，以及停下后再开播要付出什么。衡量一份季节性工作，还需要当事人自己对时间、独立收入和其他责任的排序。</p>
+</section>
+<section id="questions">
+<h2>怎样把一次连麦变成有用的请教？</h2>
+<p>一位游戏开发者请讲者看账号，问怎样获取流量。讲者当场说判断不了。另一位听众只想认识一下，讲者把深入交流的时间说成自己提供的产品。这两段放在一起看，公开连麦适合先弄清问题，要判断一条视频、一个账号或一笔生意，还需要具体样本和看样本的时间。</p>
+<p>讲者也谈到自己听建议的习惯，先让对方讲完，再判断哪里值得采纳。偏偏这场里，招人和婚宴场地两个案例都在回答快结束时才出现补充。<strong>给建议的人多问一句“之前试过什么”，常常比再讲一遍自己的经验有用。</strong></p>
+<p>在评价创业经历时，讲者主张分业务、分阶段看成果。一个人以前擅长拿到流量，后来做新产品时，仍要看是否按时交付、是否有人付钱。网上的好评和争议会改变人们对账号的期待，单凭讨论热度无法核实订单、团队能力或具体指控。</p>
+<h3>带着这四个问题再看一条作品</h3>
+<ol>
+<li>这条内容想让谁解决什么问题？能不能指出视频中真正回答它的那一段？</li>
+<li>看完以后，观众做了什么？把能查到的询问、到店和支付分别列出。</li>
+<li>哪个细节可能推翻最初判断？比如老店已回本，或者团队已经试过培养新人。</li>
+<li>下次只改一件事，准备看哪一个结果？结果没变时，还要回去查哪一步？</li>
+</ol>
+<blockquote><p>回到那家餐饮店，不妨把问题缩小到当天能观察的两件事。</p><p>“上一条片子有人看了就来店里。我想知道，附近的午餐客会不会为了这份套餐再来。店员今天先记哪两件事？”</p><p class="source">整理者拟写的提问示例</p></blockquote>
+<p>可以先在每笔午餐订单旁记两项。第一项是客人主动提到的到店原因，第二项是客人是否明确说以前吃过。两项都允许填“不清楚”。过几天翻看那些明确来过第二次的订单，看看客人这次提到什么，那很可能就是值得再拍的题材。</p>
+</section></main>
+    <footer>据 12 月 25 日下午场经营答疑整理。案例为参与者口述，试拍、对照表和演练供读者自行验证 · 本页为来源观点的整理，未核实数据保留不确定性。</footer>
+  </div>
+</body>
+</html>
